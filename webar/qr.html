@@ -285,7 +285,7 @@
     const canvas = document.getElementById('qr-canvas');
     const ctx = canvas.getContext('2d');
 
-    const defaultUrl = window.location.href.replace(/qr\.html.*$/, 'index.html');
+    const defaultUrl = window.location.href.replace(/qr\.html.*$/, '');
     input.value = defaultUrl;
 
     function drawQR(text) {
