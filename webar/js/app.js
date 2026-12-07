@@ -39,6 +39,26 @@ const btnArPinLabel = document.getElementById('btn-ar-pin-label');
 const btnArCamera = document.getElementById('btn-ar-camera');
 const btnArCameraLabel = document.getElementById('btn-ar-camera-label');
 const btnArReset = document.getElementById('btn-ar-reset');
+const btnArAdjust = document.getElementById('btn-ar-adjust');
+
+const btnOpenGuide = document.getElementById('btn-open-guide');
+const onboardingBackdrop = document.getElementById('onboarding-backdrop');
+const btnCloseGuide = document.getElementById('btn-close-guide');
+const btnOnboardAr = document.getElementById('btn-onboard-ar');
+const btnOnboardPreview = document.getElementById('btn-onboard-preview');
+
+const arAdjustDrawer = document.getElementById('ar-adjust-drawer');
+const btnCloseAdjust = document.getElementById('btn-close-adjust');
+const btnPresetDesk = document.getElementById('btn-preset-desk');
+const btnPresetUpright = document.getElementById('btn-preset-upright');
+const rangeArScale = document.getElementById('range-ar-scale');
+const valArScale = document.getElementById('val-ar-scale');
+const rangeArTilt = document.getElementById('range-ar-tilt');
+const valArTilt = document.getElementById('val-ar-tilt');
+const rangeArLift = document.getElementById('range-ar-lift');
+const valArLift = document.getElementById('val-ar-lift');
+const btnArAutoSpin = document.getElementById('btn-ar-autospin');
+const btnArResetAdjust = document.getElementById('btn-ar-reset-adjust');
 
 // ---------- Shared State ----------
 let currentMode = 'preview'; // 'preview' | 'ar'
@@ -59,7 +79,10 @@ let isArPinned = false;
 let arPreferUserCam = false;
 let availableVideoDevices = [];
 let selectedVideoDeviceIdx = -1;
-let arPinZoom = 1.0;
+let arUserScale = 1.0;
+let arTiltDeg = 0;
+let arLift = 0;
+let arAutoSpin = false;
 let arLastTapBindCleanup = null;
 
 const previewRigs = new Map();
@@ -230,6 +253,7 @@ function selectPart(partKey) {
   });
 
   if (partKey && cardDef.parts[partKey]) {
+    setAdjustDrawerOpen(false);
     const info = cardDef.parts[partKey];
     tooltipTitleEl.textContent = info.title;
     tooltipDescEl.textContent = info.description;
@@ -368,24 +392,56 @@ CARDS.forEach((c, idx) => {
   cardTabsEl.appendChild(btn);
 });
 
-// Raycast Tap Detection (works cleanly in both Preview & AR Mode)
-function bindTapRaycast(domElement, getCamera, getActiveRig, onDragDelta = null, onWheelZoom = null) {
+// Raycast Tap Detection + Multi-Touch Pinch Zoom (works in Preview & AR Mode)
+function bindTapRaycast(
+  domElement,
+  getCamera,
+  getActiveRig,
+  onDragDelta = null,
+  onWheelZoom = null,
+  onPinchZoom = null
+) {
   let downX = 0;
   let downY = 0;
   let lastX = 0;
   let lastY = 0;
   let pointerActive = false;
+  let prevPinchDist = 0;
+  let wasMultiTouch = false;
+  const activePointers = new Map();
 
   const onPointerDown = (e) => {
-    pointerActive = true;
-    downX = e.clientX;
-    downY = e.clientY;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 1) {
+      pointerActive = true;
+      wasMultiTouch = false;
+      downX = e.clientX;
+      downY = e.clientY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    } else if (activePointers.size === 2) {
+      pointerActive = false;
+      wasMultiTouch = true;
+      const [p1, p2] = [...activePointers.values()];
+      prevPinchDist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+    }
   };
 
   const onPointerMove = (e) => {
-    if (!pointerActive || !onDragDelta) return;
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 2 && onPinchZoom) {
+      const [p1, p2] = [...activePointers.values()];
+      const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      if (prevPinchDist > 12 && dist > 12) {
+        onPinchZoom(dist / prevPinchDist);
+      }
+      prevPinchDist = dist;
+      return;
+    }
+
+    if (!pointerActive || !onDragDelta || activePointers.size !== 1) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX;
@@ -396,7 +452,14 @@ function bindTapRaycast(domElement, getCamera, getActiveRig, onDragDelta = null,
   };
 
   const onPointerUp = (e) => {
-    if (!pointerActive) return;
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) {
+      prevPinchDist = 0;
+    }
+    if (!pointerActive || wasMultiTouch) {
+      if (activePointers.size === 0) pointerActive = false;
+      return;
+    }
     pointerActive = false;
     const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
     if (dist > 8) return;
@@ -560,6 +623,61 @@ function syncPinButtonState() {
   }
 }
 
+function applyArTransformToRig(rig) {
+  if (!rig) return;
+  if (isArPinned && arPinPivot) {
+    arPinPivot.position.set(0, -0.06 + arLift * 0.5, -1.55);
+    rig.root.scale.setScalar(rig.cardDef.previewScale * 0.56 * arUserScale);
+  } else if (rig.pivotGroup) {
+    const tiltRad = (arTiltDeg * Math.PI) / 180;
+    rig.root.scale.setScalar(rig.cardDef.arScale * arUserScale);
+    rig.pivotGroup.position.set(0, 0, arLift);
+    rig.pivotGroup.rotation.set(rig.userPitch + tiltRad, 0, rig.userYaw);
+  }
+}
+
+function applyArTransformAll() {
+  if (isArPinned) {
+    applyArTransformToRig(arRigs.get(activeCardIndex));
+  } else {
+    for (const rig of arRigs.values()) {
+      applyArTransformToRig(rig);
+    }
+  }
+}
+
+function syncAdjustUI() {
+  rangeArScale.value = arUserScale.toFixed(2);
+  valArScale.textContent = `${arUserScale.toFixed(2)}×`;
+  rangeArTilt.value = String(Math.round(arTiltDeg));
+  valArTilt.textContent = `${Math.round(arTiltDeg)}°`;
+  rangeArLift.value = arLift.toFixed(2);
+  valArLift.textContent = arLift >= 0 ? `+${arLift.toFixed(2)}` : arLift.toFixed(2);
+
+  btnPresetDesk.classList.toggle('active', Math.abs(arTiltDeg) <= 15);
+  btnPresetUpright.classList.toggle('active', arTiltDeg <= -40);
+  btnArAutoSpin.classList.toggle('is-active', arAutoSpin);
+  btnArAutoSpin.setAttribute('aria-pressed', String(arAutoSpin));
+}
+
+function setAdjustDrawerOpen(open) {
+  const shouldOpen = open && currentMode === 'ar';
+  arAdjustDrawer.hidden = !shouldOpen;
+  btnArAdjust.classList.toggle('is-active', shouldOpen);
+  btnArAdjust.setAttribute('aria-expanded', String(shouldOpen));
+  if (shouldOpen) {
+    selectPart(null);
+    syncAdjustUI();
+  }
+}
+
+function setGuideOpen(open) {
+  onboardingBackdrop.hidden = !open;
+  if (!open) {
+    try { sessionStorage.setItem('fajar_onboarded', '1'); } catch { /* ignore */ }
+  }
+}
+
 function pinActiveARModel() {
   const rig = arRigs.get(activeCardIndex);
   if (!rig || !mindarThree) return;
@@ -569,21 +687,20 @@ function pinActiveARModel() {
     mindarThree.scene.add(arPinPivot);
   }
 
-  arPinZoom = 1.0;
-  arPinPivot.position.set(0, -0.06, -1.55);
-  arPinPivot.rotation.set(0.22, -0.35, 0);
+  arPinPivot.position.set(0, -0.06 + arLift * 0.5, -1.55);
+  arPinPivot.rotation.set(0.22 + (arTiltDeg * Math.PI) / 180 * 0.45, -0.35, 0);
   arPinPivot.visible = true;
 
   arPinPivot.add(rig.root);
   rig.root.visible = true;
   rig.root.position.set(0, 0, 0);
   rig.root.rotation.set(0, 0, 0);
-  rig.root.scale.setScalar(rig.cardDef.previewScale * 0.56);
+  rig.root.scale.setScalar(rig.cardDef.previewScale * 0.56 * arUserScale);
 
   isArPinned = true;
   body.classList.remove('is-scanning');
   syncPinButtonState();
-  showBanner(`${rig.cardDef.title} dikunci di layar — seret untuk putar, scroll untuk zoom.`, {
+  showBanner(`${rig.cardDef.title} dikunci di layar — seret putar, cubit untuk ubah ukuran.`, {
     isSuccess: true,
     autoHideMs: 2800
   });
@@ -596,8 +713,7 @@ function unpinARModel() {
     rig.pivotGroup.add(rig.root);
     rig.root.position.set(0, 0, 0);
     rig.root.rotation.set(rig.cardDef.arRotX, 0, 0);
-    rig.root.scale.setScalar(rig.cardDef.arScale);
-    rig.pivotGroup.rotation.set(rig.userPitch, 0, rig.userYaw);
+    applyArTransformToRig(rig);
   }
   if (arPinPivot) {
     arPinPivot.visible = false;
@@ -818,17 +934,22 @@ async function buildAndStartMindAR() {
           const rig = arRigs.get(activeCardIndex);
           if (rig?.pivotGroup) {
             rig.userYaw += dx * 0.008;
-            rig.userPitch = Math.max(-0.65, Math.min(0.65, rig.userPitch + dy * 0.005));
-            rig.pivotGroup.rotation.set(rig.userPitch, 0, rig.userYaw);
+            rig.userPitch = Math.max(-0.75, Math.min(0.75, rig.userPitch + dy * 0.005));
+            applyArTransformToRig(rig);
           }
         }
       },
       (deltaY) => {
-        if (currentMode !== 'ar' || !isArPinned) return;
-        const rig = arRigs.get(activeCardIndex);
-        if (!rig) return;
-        arPinZoom = Math.max(0.6, Math.min(1.9, arPinZoom * Math.exp(-deltaY * 0.0012)));
-        rig.root.scale.setScalar(rig.cardDef.previewScale * 0.56 * arPinZoom);
+        if (currentMode !== 'ar') return;
+        arUserScale = Math.max(0.45, Math.min(2.4, arUserScale * Math.exp(-deltaY * 0.0012)));
+        applyArTransformAll();
+        syncAdjustUI();
+      },
+      (ratio) => {
+        if (currentMode !== 'ar') return;
+        arUserScale = Math.max(0.45, Math.min(2.4, arUserScale * ratio));
+        applyArTransformAll();
+        syncAdjustUI();
       }
     );
   }
@@ -873,6 +994,17 @@ async function buildAndStartMindAR() {
     explodeProgress += (targetExp - explodeProgress) * Math.min(1, dt * 6.5);
     for (const rig of arRigs.values()) {
       updateRigAnimations(rig, dt, explodeProgress);
+    }
+    if (arAutoSpin) {
+      if (isArPinned && arPinPivot) {
+        arPinPivot.rotation.y += dt * 0.55;
+      } else {
+        const activeRig = arRigs.get(activeCardIndex);
+        if (activeRig?.pivotGroup && arCurrentlyTracked) {
+          activeRig.userYaw += dt * 0.55;
+          applyArTransformToRig(activeRig);
+        }
+      }
     }
     mindarThree.renderer.render(mindarThree.scene, mindarThree.camera);
   });
@@ -987,6 +1119,7 @@ function switchMode(mode) {
   if (mode === 'ar') {
     startARMode();
   } else {
+    setAdjustDrawerOpen(false);
     hideCameraFallback();
     safeStopAR();
     loadPreviewCard(activeCardIndex);
@@ -1039,20 +1172,83 @@ btnArPin.addEventListener('click', () => {
 
 btnArCamera.addEventListener('click', () => switchARCamera());
 
-btnArReset.addEventListener('click', () => {
-  const rig = arRigs.get(activeCardIndex);
-  if (rig) {
+function resetArTransformState() {
+  arUserScale = 1.0;
+  arTiltDeg = 0;
+  arLift = 0;
+  arAutoSpin = false;
+  for (const rig of arRigs.values()) {
     rig.userYaw = 0;
     rig.userPitch = 0;
-    if (rig.pivotGroup) {
-      rig.pivotGroup.rotation.set(0, 0, 0);
-    }
-    if (isArPinned && arPinPivot) {
-      arPinZoom = 1.0;
-      arPinPivot.rotation.set(0.22, -0.35, 0);
-      rig.root.scale.setScalar(rig.cardDef.previewScale * 0.56);
-    }
+    applyArTransformToRig(rig);
   }
+  if (isArPinned && arPinPivot) {
+    arPinPivot.position.set(0, -0.06, -1.55);
+    arPinPivot.rotation.set(0.22, -0.35, 0);
+    applyArTransformToRig(arRigs.get(activeCardIndex));
+  }
+  syncAdjustUI();
+}
+
+btnArAdjust.addEventListener('click', () => {
+  setAdjustDrawerOpen(arAdjustDrawer.hidden);
+});
+
+btnCloseAdjust.addEventListener('click', () => setAdjustDrawerOpen(false));
+
+btnPresetDesk.addEventListener('click', () => {
+  arTiltDeg = 0;
+  applyArTransformAll();
+  syncAdjustUI();
+});
+
+btnPresetUpright.addEventListener('click', () => {
+  arTiltDeg = -58;
+  applyArTransformAll();
+  syncAdjustUI();
+});
+
+rangeArScale.addEventListener('input', (e) => {
+  arUserScale = parseFloat(e.target.value);
+  applyArTransformAll();
+  syncAdjustUI();
+});
+
+rangeArTilt.addEventListener('input', (e) => {
+  arTiltDeg = parseFloat(e.target.value);
+  applyArTransformAll();
+  syncAdjustUI();
+});
+
+rangeArLift.addEventListener('input', (e) => {
+  arLift = parseFloat(e.target.value);
+  applyArTransformAll();
+  syncAdjustUI();
+});
+
+btnArAutoSpin.addEventListener('click', () => {
+  arAutoSpin = !arAutoSpin;
+  syncAdjustUI();
+});
+
+btnArResetAdjust.addEventListener('click', () => resetArTransformState());
+
+btnOpenGuide.addEventListener('click', () => setGuideOpen(true));
+btnCloseGuide.addEventListener('click', () => setGuideOpen(false));
+btnOnboardPreview.addEventListener('click', () => {
+  setGuideOpen(false);
+  if (currentMode !== 'preview') switchMode('preview');
+});
+btnOnboardAr.addEventListener('click', () => {
+  setGuideOpen(false);
+  switchMode('ar');
+});
+onboardingBackdrop.addEventListener('click', (e) => {
+  if (e.target === onboardingBackdrop) setGuideOpen(false);
+});
+
+btnArReset.addEventListener('click', () => {
+  resetArTransformState();
   isExploded = false;
   syncExplodeButtons();
   selectPart(null);
@@ -1085,7 +1281,11 @@ window.addEventListener('orientationchange', () => {
 window.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.key === 'Escape') {
-    if (selectedPartKey) {
+    if (!onboardingBackdrop.hidden) {
+      setGuideOpen(false);
+    } else if (!arAdjustDrawer.hidden) {
+      setAdjustDrawerOpen(false);
+    } else if (selectedPartKey) {
       selectPart(null);
     } else if (isArPinned) {
       unpinARModel();
@@ -1103,7 +1303,21 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Boot directly into Card 01 Preview 3D
+// Boot directly into Card 01 Preview 3D (+ first-visit guide unless ?mode=preview)
 syncExplodeButtons();
 syncPinButtonState();
+syncAdjustUI();
 loadPreviewCard(0);
+
+const urlMode = new URLSearchParams(window.location.search).get('mode');
+let alreadyOnboarded = false;
+try {
+  alreadyOnboarded = sessionStorage.getItem('fajar_onboarded') === '1';
+} catch {
+  alreadyOnboarded = false;
+}
+if (urlMode === 'preview') {
+  setGuideOpen(false);
+} else if (!alreadyOnboarded) {
+  setGuideOpen(true);
+}
