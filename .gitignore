@@ -1,0 +1,16 @@
+# OS & Temp
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Local tools & Vercel
+.vercel/
+node_modules/
+
+# Local visual reference images (not needed on remote repo)
+refrence/
