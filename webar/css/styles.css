@@ -1116,20 +1116,30 @@ body.mode-ar.is-scanning .scan-reticle {
     padding: 0;
   }
 
+  .control-bar {
+    padding: 8px 10px;
+    border-radius: 16px;
+    width: min(94vw, 410px);
+  }
+
   .action-group {
     justify-content: center;
     overflow-x: visible;
-    gap: 5px;
+    gap: 8px;
   }
 
   .action-group .ctrl-btn {
     flex: 1 1 0;
-    min-height: 40px;
+    min-height: 42px;
     padding: 6px 8px;
   }
 
-  /* Compact icon-first mobile buttons so AR & Preview stay unclipped on narrow phones */
+  /* Compact icon-first mobile buttons so AR & Preview stay airy on narrow phones */
   .action-group .ctrl-btn span:not(.keep-mobile-label) {
+    display: none;
+  }
+
+  .action-group #btn-ar-reset {
     display: none;
   }
 
@@ -1148,9 +1158,33 @@ body.mode-ar.is-scanning .scan-reticle {
 
   body.mode-ar .tooltip-card,
   body.mode-ar .ar-adjust-drawer {
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px);
-    max-height: 55dvh;
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 80px);
+    width: min(92vw, 400px);
+    max-height: 58dvh;
     overflow-y: auto;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .ar-adjust-drawer .preset-row {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .ar-adjust-drawer .slider-row {
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+
+  .ar-adjust-drawer .adjust-footer {
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .ar-adjust-drawer .preset-btn,
+  .ar-adjust-drawer .adjust-footer .ctrl-btn {
+    min-height: 42px;
   }
 }
 
@@ -1159,13 +1193,13 @@ body.mode-ar.is-scanning .scan-reticle {
     display: flex;
   }
   .hud-top {
-    left: 10px;
-    right: 10px;
-    gap: 6px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
   }
 
   .brand-plate {
-    padding: 5px 8px;
+    padding: 5px 10px;
     gap: 6px;
   }
 
@@ -1179,16 +1213,16 @@ body.mode-ar.is-scanning .scan-reticle {
 
   .title-mobile {
     display: inline;
-    max-width: 78px;
+    max-width: 64px;
   }
 
   .top-actions {
-    gap: 5px;
+    gap: 6px;
   }
 
   .mode-btn {
     padding: 6px 8px;
-    font-size: 11.5px;
+    font-size: 11px;
     gap: 4px;
   }
 
@@ -1197,11 +1231,17 @@ body.mode-ar.is-scanning .scan-reticle {
   }
 
   .guide-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
 
   .utility-links {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .title-mobile {
     display: none;
   }
 }
