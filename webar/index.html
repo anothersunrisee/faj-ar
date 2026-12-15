@@ -61,11 +61,19 @@
         </button>
       </div>
 
-      <button class="guide-btn" id="btn-open-guide" type="button" title="Cara Scan & Kontrol AR" aria-label="Buka Panduan AR">
+      <button class="guide-btn" id="btn-open-guide" type="button" title="Cara Scan &amp; Kontrol AR" aria-label="Buka Panduan AR">
         <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.6" />
           <path d="M7.1 7.1A2 2 0 0 1 11 7.6C11 8.9 9.2 9.2 9.2 10.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
           <circle cx="9.2" cy="13.1" r="0.9" fill="currentColor" />
+        </svg>
+      </button>
+
+      <button class="guide-btn" id="btn-toggle-hud" type="button" title="Sembunyikan Kontrol (Layar Penuh)" aria-label="Sembunyikan kontrol UI" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2 9C3.9 5.7 6.3 4.2 9 4.2C11.7 4.2 14.1 5.7 16 9C14.1 12.3 11.7 13.8 9 13.8C6.3 13.8 3.9 12.3 2 9Z" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="9" cy="9" r="2.1" stroke="currentColor" stroke-width="1.5" />
+          <path d="M3.2 14.8L14.8 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
         </svg>
       </button>
 
@@ -89,6 +97,15 @@
       </div>
     </div>
   </header>
+
+  <!-- Floating Restore Chip when HUD is Hidden -->
+  <button class="restore-hud-btn" id="btn-show-hud" type="button" title="Tampilkan Kontrol HUD" aria-label="Tampilkan kontrol UI">
+    <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M2 9C3.9 5.7 6.3 4.2 9 4.2C11.7 4.2 14.1 5.7 16 9C14.1 12.3 11.7 13.8 9 13.8C6.3 13.8 3.9 12.3 2 9Z" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="9" cy="9" r="2.1" fill="currentColor" />
+    </svg>
+    <span>Menu</span>
+  </button>
 
   <!-- Live AR / Loading Status Pill -->
   <div class="status-banner" id="status-banner" role="status" aria-live="polite"></div>
@@ -160,14 +177,19 @@
         <li>
           <span class="step-badge">03</span>
           <div>
-            <strong>Sesuaikan 3D Bebas</strong>
-            <p>Ketuk komponen untuk detail, klik <em>Exploded View</em>, cubit layar untuk skala, atau buka menu <em>Atur 3D</em>.</p>
+            <strong>Putar 360° &amp; Kunci di Kartu</strong>
+            <p>Seret bebas 360° ke semua arah, atau tekan <em>Kunci</em> lalu putar HP/kamera mengelilingi kartu untuk melihat bagian belakang &amp; samping.</p>
           </div>
         </li>
       </ol>
 
       <div class="onboard-network" role="note">
         <strong>Catatan Jaringan (Vercel &amp; Eduroam):</strong> WebAR ini di-deploy mandiri (<em>self-deploy</em>) di Vercel. Wi-Fi kampus <strong>eduroam</strong> memblokir IP Vercel sehingga halaman gagal diakses — gunakan data seluler, hotspot HP, atau Wi-Fi di luar eduroam.
+      </div>
+
+      <div class="onboard-utils">
+        <a class="ctrl-btn" href="./qr.html">Generator QR</a>
+        <a class="ctrl-btn" href="./compiler.html">Target .mind</a>
       </div>
 
       <div class="onboard-actions">
@@ -195,8 +217,8 @@
     </div>
 
     <div class="preset-row" role="group" aria-label="Posisi Kartu">
-      <button class="preset-btn active" id="btn-preset-desk" type="button">Kartu di Meja</button>
-      <button class="preset-btn" id="btn-preset-upright" type="button">Kartu Dipegang Tegak</button>
+      <button class="preset-btn active" id="btn-preset-desk" type="button">Hadap Kamera (20°)</button>
+      <button class="preset-btn" id="btn-preset-upright" type="button">Berdiri di Meja (90°)</button>
     </div>
 
     <label class="slider-row" for="range-ar-scale">
@@ -206,9 +228,9 @@
     </label>
 
     <label class="slider-row" for="range-ar-tilt">
-      <span class="slider-label">Kemiringan</span>
-      <input id="range-ar-tilt" type="range" min="-70" max="70" step="1" value="0" />
-      <span class="slider-val" id="val-ar-tilt">0°</span>
+      <span class="slider-label">Sudut X</span>
+      <input id="range-ar-tilt" type="range" min="-90" max="90" step="1" value="20" />
+      <span class="slider-val" id="val-ar-tilt">+20°</span>
     </label>
 
     <label class="slider-row" for="range-ar-lift">
@@ -266,11 +288,20 @@
 
   <!-- Bottom Workbench Dock -->
   <footer class="hud-bottom">
-    <div class="part-chips" id="part-chips" role="group" aria-label="Daftar bagian komponen"></div>
+    <div class="part-chips-wrap" id="part-chips-wrap">
+      <div class="part-chips" id="part-chips" role="group" aria-label="Daftar bagian komponen"></div>
+    </div>
 
     <div class="control-bar">
       <div class="action-group">
-        <button class="ctrl-btn" id="btn-explode" type="button">
+        <button class="ctrl-btn mobile-chips-toggle" id="btn-toggle-chips" type="button" aria-expanded="false" title="Daftar Komponen">
+          <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 5H15M3 9H15M3 13H11" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+          <span id="chips-count-badge">Bagian</span>
+        </button>
+
+        <button class="ctrl-btn" id="btn-explode" type="button" title="Exploded View (Bongkar)">
           <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path d="M3 5.5L9 2.5L15 5.5L9 8.5L3 5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" />
             <path d="M3 10.5L9 13.5L15 10.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" />
@@ -305,11 +336,12 @@
           <span>Atur 3D</span>
         </button>
 
-        <button class="ctrl-btn ar-only" id="btn-ar-pin" type="button" disabled title="Scan kartu terlebih dahulu untuk mengunci 3D di layar">
+        <button class="ctrl-btn ar-only" id="btn-ar-pin" type="button" disabled title="Scan kartu terlebih dahulu untuk mengunci 3D di kartu &amp; putar kamera">
           <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M6.5 3H11.5L10.5 8L13 10.5V11.5H9.6V15.5L9 16L8.4 15.5V11.5H5V10.5L7.5 8L6.5 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" />
+            <rect x="4" y="8" width="10" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M6.2 8V5.8A2.8 2.8 0 0 1 11.8 5.8V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
           </svg>
-          <span id="btn-ar-pin-label">Kunci 3D</span>
+          <span id="btn-ar-pin-label" class="keep-mobile-label">Kunci</span>
         </button>
 
         <button class="ctrl-btn ar-only" id="btn-ar-camera" type="button" title="Ganti kamera depan / belakang">

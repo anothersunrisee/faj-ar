@@ -16,7 +16,7 @@ export const CARDS = [
     markerImg: "./markers/CARD-01_full-pc.png",
     previewScale: 1.45,
     arScale: 1.0,
-    arRotX: Math.PI / 2,
+    arRotX: 0,
     summary: "Satu kesatuan perangkat input, pemrosesan (system unit), dan output yang bekerja bersama.",
     parts: {
       Part_Monitor: {
@@ -69,7 +69,7 @@ export const CARDS = [
     markerImg: "./markers/CARD-02_motherboard.png",
     previewScale: 1.55,
     arScale: 1.0,
-    arRotX: Math.PI / 2,
+    arRotX: 0,
     summary: "Papan sirkuit induk (ATX) tempat CPU, RAM, GPU, storage, dan daya saling terhubung.",
     parts: {
       Part_Motherboard_PCB: {
@@ -117,7 +117,7 @@ export const CARDS = [
     markerImg: "./markers/CARD-03_cpu.png",
     previewScale: 1.75,
     arScale: 1.05,
-    arRotX: Math.PI / 2,
+    arRotX: 0,
     summary: "Otak komputasi yang menjalankan siklus Fetch–Decode–Execute miliaran kali per detik.",
     parts: {
       Part_IHS_Heat_Spreader: {
@@ -155,7 +155,7 @@ export const CARDS = [
     markerImg: "./markers/CARD-04_ram.png",
     previewScale: 1.55,
     arScale: 1.0,
-    arRotX: Math.PI / 2,
+    arRotX: 0,
     summary: "Memori kerja sementara berkecepatan nanodetik bagi sistem operasi dan aplikasi aktif.",
     parts: {
       Part_RAM_PCB: {
@@ -193,7 +193,7 @@ export const CARDS = [
     markerImg: "./markers/CARD-05_gpu.png",
     previewScale: 1.5,
     arScale: 1.0,
-    arRotX: Math.PI / 2,
+    arRotX: 0,
     spinParts: [
       { meshName: "Part_Fan_Left", axis: "z", speed: 6.5 },
       { meshName: "Part_Fan_Right", axis: "z", speed: 6.5 }
@@ -245,7 +245,7 @@ export const CARDS = [
     markerImg: "./markers/CARD-06_storage.png",
     previewScale: 1.55,
     arScale: 1.0,
-    arRotX: Math.PI / 2,
+    arRotX: 0,
     spinParts: [
       { meshName: "Part_HDD_Magnetic_Platter", axis: "y", speed: 3.2 }
     ],

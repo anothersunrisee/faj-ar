@@ -46,6 +46,10 @@ const onboardingBackdrop = document.getElementById('onboarding-backdrop');
 const btnCloseGuide = document.getElementById('btn-close-guide');
 const btnOnboardAr = document.getElementById('btn-onboard-ar');
 const btnOnboardPreview = document.getElementById('btn-onboard-preview');
+const btnToggleHud = document.getElementById('btn-toggle-hud');
+const btnShowHud = document.getElementById('btn-show-hud');
+const btnToggleChips = document.getElementById('btn-toggle-chips');
+const chipsCountBadge = document.getElementById('chips-count-badge');
 
 const arAdjustDrawer = document.getElementById('ar-adjust-drawer');
 const btnCloseAdjust = document.getElementById('btn-close-adjust');
@@ -81,10 +85,53 @@ let availableVideoDevices = [];
 let selectedVideoDeviceIdx = -1;
 let requestedInitialCard = false;
 let arUserScale = 1.0;
-let arTiltDeg = 0;
+let arTiltDeg = 20; // Default Hadap Kamera (20 deg isometric front)
 let arLift = 0;
 let arAutoSpin = false;
 let arLastTapBindCleanup = null;
+
+// Gyroscope & Card-Stay World Lock state
+const AXIS_X = new THREE.Vector3(1, 0, 0);
+const AXIS_Y = new THREE.Vector3(0, 1, 0);
+const AXIS_Z = new THREE.Vector3(0, 0, 1);
+const DEG_TO_RAD = Math.PI / 180;
+const latestImuQuat = new THREE.Quaternion();
+const arLockBasePos = new THREE.Vector3(0, -0.02, -1.55);
+const arLockBaseQuat = new THREE.Quaternion();
+let arLockImuRef = null;
+let imuReady = false;
+let imuListenerAttached = false;
+const arLastTrackedPos = new THREE.Vector3(0, -0.02, -1.55);
+const arLastTrackedQuat = new THREE.Quaternion();
+let arHasLastPose = false;
+
+function handleDeviceOrientation(e) {
+  if (typeof e.alpha !== 'number' || typeof e.beta !== 'number' || typeof e.gamma !== 'number') return;
+  const orientDeg = (window.screen?.orientation?.angle ?? window.orientation ?? 0);
+  const orientRad = orientDeg * DEG_TO_RAD;
+  const imuEuler = new THREE.Euler(e.beta * DEG_TO_RAD, e.gamma * DEG_TO_RAD, e.alpha * DEG_TO_RAD, 'ZXY');
+  const qDev = new THREE.Quaternion().setFromEuler(imuEuler);
+  const qScreen = new THREE.Quaternion().setFromAxisAngle(AXIS_Z, -orientRad);
+  latestImuQuat.copy(qDev).multiply(qScreen);
+  imuReady = true;
+}
+
+async function ensureMotionSensor() {
+  if (typeof DeviceOrientationEvent === 'undefined') return false;
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    try {
+      const state = await DeviceOrientationEvent.requestPermission();
+      if (state !== 'granted') return false;
+    } catch {
+      return false;
+    }
+  }
+  if (!imuListenerAttached) {
+    window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
+    imuListenerAttached = true;
+  }
+  return true;
+}
 
 const previewRigs = new Map();
 const arRigs = new Map();
@@ -188,8 +235,7 @@ function prepareCardRig(gltfScene, cardDef) {
     partsMap,
     pickableMeshes,
     spinners,
-    userYaw: 0,
-    userPitch: 0
+    userQuat: new THREE.Quaternion()
   };
 }
 
@@ -235,14 +281,21 @@ function syncCardHeader(cardDef) {
 
 function renderPartChips(cardDef) {
   partChipsEl.innerHTML = '';
+  const entries = Object.entries(cardDef.parts);
+  if (chipsCountBadge) chipsCountBadge.textContent = `Bagian (${entries.length})`;
   let idx = 1;
-  for (const [partKey, meta] of Object.entries(cardDef.parts)) {
+  for (const [partKey, meta] of entries) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'part-chip' + (selectedPartKey === partKey ? ' active' : '');
     chip.textContent = `${idx}. ${meta.title.split('(')[0].trim()}`;
     chip.addEventListener('click', () => {
       selectPart(selectedPartKey === partKey ? null : partKey);
+      if (window.innerWidth <= 680) {
+        body.classList.remove('chips-open');
+        btnToggleChips?.classList.remove('is-active');
+        btnToggleChips?.setAttribute('aria-expanded', 'false');
+      }
     });
     partChipsEl.appendChild(chip);
     idx += 1;
@@ -627,27 +680,32 @@ function syncPinButtonState() {
   btnArPin.classList.toggle('is-active', isArPinned);
   btnArPin.setAttribute('aria-pressed', String(isArPinned));
   if (isArPinned) {
-    btnArPinLabel.textContent = 'Lepas Kunci';
-    btnArPin.title = 'Kembalikan model ke pelacakan kartu fisik';
+    btnArPinLabel.textContent = 'Terkunci';
+    btnArPin.title = 'Lepas kunci untuk scan kartu lain atau kembalikan ke pelacakan normal';
   } else {
-    btnArPinLabel.textContent = 'Kunci 3D';
+    btnArPinLabel.textContent = 'Kunci';
     btnArPin.title = arTrackedOnce
-      ? 'Kunci model 3D di layar agar bebas diputar & disentuh'
-      : 'Scan kartu terlebih dahulu untuk mengunci 3D di layar';
+      ? 'Kunci 3D di tempat kartu agar HP/kamera dapat memutar untuk melihat sisi lain'
+      : 'Scan kartu terlebih dahulu untuk mengunci 3D di kartu';
   }
 }
 
-function applyArTransformToRig(rig) {
+function rotateRigByScreenDelta(rig, dx, dy) {
   if (!rig) return;
-  if (isArPinned && arPinPivot) {
-    arPinPivot.position.set(0, -0.06 + arLift * 0.5, -1.55);
-    rig.root.scale.setScalar(rig.cardDef.previewScale * 0.56 * arUserScale);
-  } else if (rig.pivotGroup) {
-    const tiltRad = (arTiltDeg * Math.PI) / 180;
-    rig.root.scale.setScalar(rig.cardDef.arScale * arUserScale);
-    rig.pivotGroup.position.set(0, 0, arLift);
-    rig.pivotGroup.rotation.set(rig.userPitch + tiltRad, 0, rig.userYaw);
-  }
+  if (!rig.userQuat) rig.userQuat = new THREE.Quaternion();
+  const qYaw = new THREE.Quaternion().setFromAxisAngle(AXIS_Y, dx * 0.0085);
+  const qPitch = new THREE.Quaternion().setFromAxisAngle(AXIS_X, dy * 0.0085);
+  rig.userQuat.premultiply(qYaw).premultiply(qPitch).normalize();
+  applyArTransformToRig(rig);
+}
+
+function applyArTransformToRig(rig) {
+  if (!rig || !rig.pivotGroup) return;
+  if (!rig.userQuat) rig.userQuat = new THREE.Quaternion();
+  const tiltQuat = new THREE.Quaternion().setFromAxisAngle(AXIS_X, arTiltDeg * DEG_TO_RAD);
+  rig.pivotGroup.quaternion.copy(rig.userQuat).multiply(tiltQuat);
+  rig.root.scale.setScalar(rig.cardDef.arScale * arUserScale * (isArPinned ? 0.94 : 1.0));
+  rig.pivotGroup.position.set(0, 0, isArPinned ? 0 : arLift);
 }
 
 function applyArTransformAll() {
@@ -664,12 +722,12 @@ function syncAdjustUI() {
   rangeArScale.value = arUserScale.toFixed(2);
   valArScale.textContent = `${arUserScale.toFixed(2)}×`;
   rangeArTilt.value = String(Math.round(arTiltDeg));
-  valArTilt.textContent = `${Math.round(arTiltDeg)}°`;
+  valArTilt.textContent = `${arTiltDeg >= 0 ? '+' : ''}${Math.round(arTiltDeg)}°`;
   rangeArLift.value = arLift.toFixed(2);
   valArLift.textContent = arLift >= 0 ? `+${arLift.toFixed(2)}` : arLift.toFixed(2);
 
-  btnPresetDesk.classList.toggle('active', Math.abs(arTiltDeg) <= 15);
-  btnPresetUpright.classList.toggle('active', arTiltDeg <= -40);
+  btnPresetDesk.classList.toggle('active', Math.abs(arTiltDeg - 20) <= 18);
+  btnPresetUpright.classList.toggle('active', arTiltDeg >= 65);
   btnArAutoSpin.classList.toggle('is-active', arAutoSpin);
   btnArAutoSpin.setAttribute('aria-pressed', String(arAutoSpin));
 }
@@ -681,6 +739,8 @@ function setAdjustDrawerOpen(open) {
   btnArAdjust.setAttribute('aria-expanded', String(shouldOpen));
   if (shouldOpen) {
     selectPart(null);
+    body.classList.remove('chips-open');
+    btnToggleChips?.classList.remove('is-active');
     syncAdjustUI();
   }
 }
@@ -692,47 +752,61 @@ function setGuideOpen(open) {
   }
 }
 
-function pinActiveARModel() {
+async function pinActiveARModel() {
   const rig = arRigs.get(activeCardIndex);
-  if (!rig || !mindarThree) return;
+  if (!rig || !rig.pivotGroup || !mindarThree) return;
+  await ensureMotionSensor();
 
   if (!arPinPivot) {
     arPinPivot = new THREE.Group();
     mindarThree.scene.add(arPinPivot);
   }
 
-  arPinPivot.position.set(0, -0.06 + arLift * 0.5, -1.55);
-  arPinPivot.rotation.set(0.22 + (arTiltDeg * Math.PI) / 180 * 0.45, -0.35, 0);
+  const anchorGroup = rig.anchor?.group;
+  if (anchorGroup?.visible) {
+    anchorGroup.updateWorldMatrix(true, false);
+    anchorGroup.matrixWorld.decompose(arLockBasePos, arLockBaseQuat, new THREE.Vector3());
+    arLastTrackedPos.copy(arLockBasePos);
+    arLastTrackedQuat.copy(arLockBaseQuat);
+    arHasLastPose = true;
+  } else if (arHasLastPose) {
+    arLockBasePos.copy(arLastTrackedPos);
+    arLockBaseQuat.copy(arLastTrackedQuat);
+  } else {
+    arLockBasePos.set(0, -0.02, -1.55);
+    arLockBaseQuat.identity();
+  }
+  arLockImuRef = imuReady ? latestImuQuat.clone() : null;
+
+  arPinPivot.position.copy(arLockBasePos);
+  arPinPivot.quaternion.copy(arLockBaseQuat);
   arPinPivot.visible = true;
 
-  arPinPivot.add(rig.root);
-  rig.root.visible = true;
-  rig.root.position.set(0, 0, 0);
-  rig.root.rotation.set(0, 0, 0);
-  rig.root.scale.setScalar(rig.cardDef.previewScale * 0.56 * arUserScale);
-
+  arPinPivot.add(rig.pivotGroup);
   isArPinned = true;
+  applyArTransformToRig(rig);
   body.classList.remove('is-scanning');
   syncPinButtonState();
-  showBanner(`${rig.cardDef.title} dikunci di layar — seret putar, cubit untuk ubah ukuran.`, {
-    isSuccess: true,
-    autoHideMs: 2800
-  });
+  showBanner(
+    imuReady
+      ? `${rig.cardDef.title} terkunci di kartu — putar kamera/HP untuk melihat sisi lain atau seret 360°.`
+      : `${rig.cardDef.title} terkunci di posisi kartu — seret 360° atau cubit untuk ubah ukuran.`,
+    { isSuccess: true, autoHideMs: 3200 }
+  );
 }
 
 function unpinARModel() {
   if (!isArPinned) return;
   const rig = arRigs.get(activeCardIndex);
-  if (rig && rig.pivotGroup) {
-    rig.pivotGroup.add(rig.root);
-    rig.root.position.set(0, 0, 0);
-    rig.root.rotation.set(rig.cardDef.arRotX, 0, 0);
+  if (rig && rig.pivotGroup && rig.anchor?.group) {
+    rig.anchor.group.add(rig.pivotGroup);
     applyArTransformToRig(rig);
   }
   if (arPinPivot) {
     arPinPivot.visible = false;
   }
   isArPinned = false;
+  arLockImuRef = null;
   syncPinButtonState();
   if (!arCurrentlyTracked && currentMode === 'ar') {
     body.classList.add('is-scanning');
@@ -907,6 +981,7 @@ async function buildAndStartMindAR() {
       const rig = prepareCardRig(gltf.scene, cardDef);
       rig.pivotGroup = pivotGroup;
       rig.anchor = anchor;
+      applyArTransformToRig(rig);
       arRigs.set(idx, rig);
 
       anchor.onTargetFound = () => {
@@ -922,6 +997,7 @@ async function buildAndStartMindAR() {
         syncCardHeader(cardDef);
         selectPart(null);
         renderPartChips(cardDef);
+        applyArTransformToRig(rig);
       };
 
       anchor.onTargetLost = () => {
@@ -941,16 +1017,10 @@ async function buildAndStartMindAR() {
       () => arRigs.get(activeCardIndex),
       (dx, dy) => {
         if (currentMode !== 'ar') return;
-        if (isArPinned && arPinPivot) {
-          arPinPivot.rotation.y += dx * 0.008;
-          arPinPivot.rotation.x = Math.max(-0.85, Math.min(0.85, arPinPivot.rotation.x + dy * 0.006));
-        } else if (arCurrentlyTracked) {
-          const rig = arRigs.get(activeCardIndex);
-          if (rig?.pivotGroup) {
-            rig.userYaw += dx * 0.008;
-            rig.userPitch = Math.max(-0.75, Math.min(0.75, rig.userPitch + dy * 0.005));
-            applyArTransformToRig(rig);
-          }
+        const rig = arRigs.get(activeCardIndex);
+        if (!rig) return;
+        if (isArPinned || arCurrentlyTracked) {
+          rotateRigByScreenDelta(rig, dx, dy);
         }
       },
       (deltaY) => {
@@ -1008,24 +1078,61 @@ async function buildAndStartMindAR() {
   }
 
   const arClock = new THREE.Clock();
+  const tmpScale = new THREE.Vector3();
+  const tmpPos = new THREE.Vector3();
+  const tmpQuat = new THREE.Quaternion();
+  const targetPinPos = new THREE.Vector3();
+  const targetPinQuat = new THREE.Quaternion();
+  const deltaImuQuat = new THREE.Quaternion();
+  const spinQuat = new THREE.Quaternion();
+
   mindarThree.renderer.setAnimationLoop(() => {
     if (currentMode !== 'ar') return;
     const dt = Math.min(arClock.getDelta(), 0.05);
     const targetExp = isExploded ? 1 : 0;
     explodeProgress += (targetExp - explodeProgress) * Math.min(1, dt * 6.5);
+
+    const activeRig = arRigs.get(activeCardIndex);
+    if (activeRig?.anchor?.group?.visible) {
+      activeRig.anchor.group.updateWorldMatrix(true, false);
+      activeRig.anchor.group.matrixWorld.decompose(tmpPos, tmpQuat, tmpScale);
+      arLastTrackedPos.copy(tmpPos);
+      arLastTrackedQuat.copy(tmpQuat);
+      arHasLastPose = true;
+
+      if (isArPinned && arPinPivot) {
+        arPinPivot.position.lerp(tmpPos, 0.35);
+        arPinPivot.quaternion.slerp(tmpQuat, 0.35);
+        arLockBasePos.copy(tmpPos);
+        arLockBaseQuat.copy(tmpQuat);
+        if (imuReady) {
+          if (!arLockImuRef) arLockImuRef = latestImuQuat.clone();
+          else arLockImuRef.copy(latestImuQuat);
+        }
+      }
+    } else if (isArPinned && arPinPivot) {
+      if (imuReady) {
+        if (!arLockImuRef) arLockImuRef = latestImuQuat.clone();
+        deltaImuQuat.copy(arLockImuRef).invert().multiply(latestImuQuat);
+        targetPinQuat.copy(deltaImuQuat).invert().multiply(arLockBaseQuat);
+        arPinPivot.quaternion.slerp(targetPinQuat, 0.36);
+      }
+      targetPinPos.set(
+        THREE.MathUtils.clamp(arLockBasePos.x, -0.22, 0.22) * 0.45,
+        THREE.MathUtils.clamp(arLockBasePos.y, -0.18, 0.18) * 0.45,
+        THREE.MathUtils.clamp(arLockBasePos.z, -2.15, -1.2) + arLift * 0.35
+      );
+      arPinPivot.position.lerp(targetPinPos, 0.06);
+    }
+
     for (const rig of arRigs.values()) {
       updateRigAnimations(rig, dt, explodeProgress);
     }
-    if (arAutoSpin) {
-      if (isArPinned && arPinPivot) {
-        arPinPivot.rotation.y += dt * 0.55;
-      } else {
-        const activeRig = arRigs.get(activeCardIndex);
-        if (activeRig?.pivotGroup && arCurrentlyTracked) {
-          activeRig.userYaw += dt * 0.55;
-          applyArTransformToRig(activeRig);
-        }
-      }
+    if (arAutoSpin && activeRig?.pivotGroup && (isArPinned || arCurrentlyTracked)) {
+      if (!activeRig.userQuat) activeRig.userQuat = new THREE.Quaternion();
+      spinQuat.setFromAxisAngle(AXIS_Y, dt * 0.55);
+      activeRig.userQuat.premultiply(spinQuat).normalize();
+      applyArTransformToRig(activeRig);
     }
     mindarThree.renderer.render(mindarThree.scene, mindarThree.camera);
   });
@@ -1195,18 +1302,12 @@ btnArCamera.addEventListener('click', () => switchARCamera());
 
 function resetArTransformState() {
   arUserScale = 1.0;
-  arTiltDeg = 0;
+  arTiltDeg = 20;
   arLift = 0;
   arAutoSpin = false;
   for (const rig of arRigs.values()) {
-    rig.userYaw = 0;
-    rig.userPitch = 0;
+    rig.userQuat = new THREE.Quaternion();
     applyArTransformToRig(rig);
-  }
-  if (isArPinned && arPinPivot) {
-    arPinPivot.position.set(0, -0.06, -1.55);
-    arPinPivot.rotation.set(0.22, -0.35, 0);
-    applyArTransformToRig(arRigs.get(activeCardIndex));
   }
   syncAdjustUI();
 }
@@ -1217,14 +1318,35 @@ btnArAdjust.addEventListener('click', () => {
 
 btnCloseAdjust.addEventListener('click', () => setAdjustDrawerOpen(false));
 
+btnToggleHud?.addEventListener('click', () => {
+  body.classList.add('hud-hidden');
+  body.classList.remove('chips-open');
+  btnToggleHud.setAttribute('aria-pressed', 'true');
+  btnToggleChips?.classList.remove('is-active');
+  btnToggleChips?.setAttribute('aria-expanded', 'false');
+});
+
+btnShowHud?.addEventListener('click', () => {
+  body.classList.remove('hud-hidden');
+  btnToggleHud?.setAttribute('aria-pressed', 'false');
+});
+
+btnToggleChips?.addEventListener('click', () => {
+  const next = !body.classList.contains('chips-open');
+  body.classList.toggle('chips-open', next);
+  btnToggleChips.classList.toggle('is-active', next);
+  btnToggleChips.setAttribute('aria-expanded', String(next));
+  if (next) setAdjustDrawerOpen(false);
+});
+
 btnPresetDesk.addEventListener('click', () => {
-  arTiltDeg = 0;
+  arTiltDeg = 20;
   applyArTransformAll();
   syncAdjustUI();
 });
 
 btnPresetUpright.addEventListener('click', () => {
-  arTiltDeg = -58;
+  arTiltDeg = 90;
   applyArTransformAll();
   syncAdjustUI();
 });
