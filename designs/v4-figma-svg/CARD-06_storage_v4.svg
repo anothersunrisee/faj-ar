@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="472" viewBox="0 0 315 472" fill="none">
+  <title>CARD-06 Storage SSD & HDD (Editorial Pair)</title>
+  <defs>
+    <clipPath id="artClip06"><rect x="18" y="18" width="279" height="436" rx="14"/></clipPath>
+    <linearGradient id="platter06" x1="150" y1="115" x2="255" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="35%" stop-color="#FDE68A"/>
+      <stop offset="70%" stop-color="#F9A8D4"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Card_Outer_Frame">
+    <rect width="315" height="472" rx="18" fill="#E8E3D9"/>
+    <rect x="9" y="9" width="297" height="454" rx="14" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+  </g>
+
+  <g id="Artwork_Window">
+    <g clip-path="url(#artClip06)">
+      <rect x="18" y="18" width="279" height="436" fill="#161922"/>
+      <!-- Soft Mineral Mint Curved Ground Below -->
+      <path d="M 18 262 Q 158 232 297 266 L 297 454 L 18 454 Z" fill="#E3ECE8"/>
+      <g id="Riso_Dots_06"><circle cx="34" cy="44" r="2.2" fill="#99F6E4" fill-opacity="0.45"/><circle cx="46" cy="44" r="2.2" fill="#99F6E4" fill-opacity="0.45"/><circle cx="58" cy="44" r="2.2" fill="#99F6E4" fill-opacity="0.45"/><circle cx="70" cy="44" r="2.2" fill="#99F6E4" fill-opacity="0.45"/><circle cx="82" cy="44" r="2.2" fill="#99F6E4" fill-opacity="0.45"/><circle cx="94" cy="44" r="2.2" fill="#99F6E4" fill-opacity="0.45"/></g>
+
+      <!-- Left: M.2 NVMe SSD Stick with PCB traces -->
+      <g id="NVMe_SSD" transform="translate(80 170) rotate(-14)">
+        <rect x="-24" y="-86" width="48" height="172" rx="4" fill="#184E43" stroke="#99F6E4" stroke-width="1.2"/>
+        <rect x="-18" y="-86" width="22" height="10" fill="#EAB308"/>
+        <rect x="10" y="-86" width="8" height="10" fill="#EAB308"/>
+        <rect x="-13" y="-58" width="26" height="26" rx="2" fill="#E2E8F0"/>
+        <polyline points="-10,-28 -10,-18 10,-18" stroke="#99F6E4" stroke-width="1" fill="none"/>
+        <rect x="-16" y="-16" width="32" height="34" rx="2" fill="#0F172A"/>
+        <rect x="-16" y="28" width="32" height="34" rx="2" fill="#0F172A"/>
+      </g>
+
+      <!-- Right: Open-Cutaway 3.5" HDD with platter tracks -->
+      <g id="HDD_Cutaway" transform="translate(202 176) rotate(4)">
+        <rect x="-56" y="-76" width="112" height="152" rx="8" fill="#334155" stroke="#CBD5E1" stroke-width="1.4"/>
+        <rect x="-49" y="-69" width="98" height="138" rx="6" fill="#1E293B"/>
+        <circle cx="0" cy="-16" r="42" fill="url(#platter06)"/>
+        <circle cx="0" cy="-16" r="30" fill="none" stroke="#1E293B" stroke-opacity="0.18" stroke-width="1"/>
+        <circle cx="0" cy="-16" r="21" fill="none" stroke="#1E293B" stroke-opacity="0.18" stroke-width="1"/>
+        <circle cx="0" cy="-16" r="13" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
+        <polygon points="-28,54 -6,12 10,16 -10,60" fill="#F1F5F9" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="-19" cy="54" r="11" fill="#94A3B8"/>
+      </g>
+
+      <!-- 2-Column Comparison Editorial Footer on Mineral Mint Ground -->
+      <text x="34" y="314" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700" fill="#161922">Storage Pair</text>
+      <text x="281" y="314" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#0F766E">NON-VOLATILE</text>
+
+      <line x1="34" y1="326" x2="281" y2="326" stroke="#161922" stroke-opacity="0.15" stroke-width="1"/>
+      <rect x="32" y="338" width="120" height="68" rx="8" fill="#FAFBF9" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="44" y="356" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#0F766E">NVMe M.2 SSD</text>
+      <text x="44" y="373" font-family="'IBM Plex Sans', sans-serif" font-size="7.6" fill="#475569">Chip flash elektronik</text>
+      <text x="44" y="386" font-family="'IBM Plex Sans', sans-serif" font-size="7.6" fill="#475569">kecepatan kilat (no moving).</text>
+
+      <rect x="163" y="338" width="120" height="68" rx="8" fill="#FAFBF9" stroke="#A45D27" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="175" y="356" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#A45D27">3.5" HDD CUTAWAY</text>
+      <text x="175" y="373" font-family="'IBM Plex Sans', sans-serif" font-size="7.6" fill="#475569">Piringan magnetik</text>
+      <text x="175" y="386" font-family="'IBM Plex Sans', sans-serif" font-size="7.6" fill="#475569">berputar + lengan baca.</text>
+
+      <text x="34" y="432" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="600" fill="#0F766E">FAJ.AR // DUAL 3D RIG + SPINNING PLATTER</text>
+      <text x="281" y="432" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="#475569">06 / 06</text>
+    </g>
+    <rect x="18" y="18" width="279" height="436" rx="14" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+  </g>
+
+  <!-- BREAK-OUT ELEMENTS: Data cubes & motion ring escaping borders -->
+  <g id="Breakout_Elements_Layer">
+    <g id="Breakout_DataCube_TopRight">
+      <polygon points="282.0,33.0 293.3,39.5 282.0,46.0 270.7,39.5" fill="#99F6E4" stroke="none" stroke-width="0.8"/><polygon points="270.7,39.5 282.0,46.0 282.0,59.0 270.7,52.5" fill="#0F766E" stroke="none" stroke-width="0.8"/><polygon points="282.0,46.0 293.3,39.5 293.3,52.5 282.0,59.0" fill="#134E4A" stroke="none" stroke-width="0.8"/>
+    </g>
+    <g id="Breakout_DataCube_Left">
+      <polygon points="20.0,103.0 29.5,108.5 20.0,114.0 10.5,108.5" fill="#FDE68A" stroke="none" stroke-width="0.8"/><polygon points="10.5,108.5 20.0,114.0 20.0,125.0 10.5,119.5" fill="#D97706" stroke="none" stroke-width="0.8"/><polygon points="20.0,114.0 29.5,108.5 29.5,119.5 20.0,125.0" fill="#92400E" stroke="none" stroke-width="0.8"/>
+    </g>
+    <path d="M 248 250 A 52 52 0 0 0 288 212" stroke="#0F766E" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+    <path d="M46.00,264.00 L48.12,269.88 L54.00,272.00 L48.12,274.12 L46.00,280.00 L43.88,274.12 L38.00,272.00 L43.88,269.88 Z" fill="#0F766E"/>
+    <rect x="12" y="12" width="66" height="22" rx="6" fill="#0F766E"/>
+    <text x="45" y="26.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#FAF8F2">06 · DISK</text>
+  </g>
+
+</svg>

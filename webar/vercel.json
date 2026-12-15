@@ -1,5 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/pcfullsetup", "destination": "/index.html" },
+    { "source": "/fullpc", "destination": "/index.html" },
+    { "source": "/01", "destination": "/index.html" },
+    { "source": "/motherboard", "destination": "/index.html" },
+    { "source": "/mobo", "destination": "/index.html" },
+    { "source": "/02", "destination": "/index.html" },
+    { "source": "/cpu", "destination": "/index.html" },
+    { "source": "/processor", "destination": "/index.html" },
+    { "source": "/03", "destination": "/index.html" },
+    { "source": "/ram", "destination": "/index.html" },
+    { "source": "/memory", "destination": "/index.html" },
+    { "source": "/04", "destination": "/index.html" },
+    { "source": "/gpu", "destination": "/index.html" },
+    { "source": "/vga", "destination": "/index.html" },
+    { "source": "/05", "destination": "/index.html" },
+    { "source": "/storage", "destination": "/index.html" },
+    { "source": "/ssdhdd", "destination": "/index.html" },
+    { "source": "/06", "destination": "/index.html" },
+    { "source": "/ar", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

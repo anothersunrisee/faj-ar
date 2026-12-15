@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="472" viewBox="0 0 315 472" fill="none">
+  <title>CARD-03 Processor CPU (Tactile Paper Relief)</title>
+  <defs>
+    <clipPath id="artClip03"><rect x="18" y="18" width="279" height="436" rx="14"/></clipPath>
+    <linearGradient id="bg03" x1="18" y1="18" x2="18" y2="454" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF3EA"/>
+      <stop offset="100%" stop-color="#EEDDCF"/>
+    </linearGradient>
+    <linearGradient id="ihs03" x1="100" y1="110" x2="215" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Card_Outer_Frame">
+    <rect width="315" height="472" rx="18" fill="#EED9CE"/>
+    <rect x="9" y="9" width="297" height="454" rx="14" fill="none" stroke="#C96444" stroke-width="1.2"/>
+  </g>
+
+  <g id="Artwork_Window">
+    <g clip-path="url(#artClip03)">
+      <rect x="18" y="18" width="279" height="436" fill="url(#bg03)"/>
+      <!-- Large tactile layered radial paper relief -->
+      <circle cx="158" cy="182" r="138" fill="#E8CDBF" fill-opacity="0.58"/>
+      <circle cx="158" cy="182" r="98" fill="#DFA790" fill-opacity="0.46"/>
+      <circle cx="158" cy="182" r="64" fill="#C96444" fill-opacity="0.22"/>
+
+      <!-- Soft directional vector shadow -->
+      <g transform="translate(8, 12)">
+        <polygon points="158,116 242,164 158,212 74,164" fill="#5D3124" fill-opacity="0.16"/>
+      </g>
+
+      <!-- Isometric Paper-Cut CPU Substrate + Gold Pins -->
+      <polygon points="74,170 158,218 158,232 74,184" fill="#17523E"/>
+      <polygon points="158,218 242,170 242,184 158,232" fill="#103D2E"/>
+      <polygon points="78,183 158,229 158,237 78,191" fill="#E3B23C"/>
+      <polygon points="158,229 238,183 238,191 158,237" fill="#C59125"/>
+
+      <!-- Emerald Substrate Top + Mini Gold Capacitors -->
+      <polygon points="158,122 242,170 158,218 74,170" fill="#2A7B5F"/>
+      <circle cx="104" cy="168" r="2.2" fill="#FCE38A"/>
+      <circle cx="114" cy="174" r="2.2" fill="#FCE38A"/>
+      <circle cx="212" cy="168" r="2.2" fill="#FCE38A"/>
+
+      <!-- Brushed Titanium IHS Cap -->
+      <polygon points="94,154 158,191 158,203 94,166" fill="#64748B"/>
+      <polygon points="158,191 222,154 222,166 158,203" fill="#475569"/>
+      <polygon points="158,117 222,154 158,191 94,154" fill="url(#ihs03)"/>
+      <polygon points="158,131 196,153 158,175 120,153" fill="#E2E8F0" fill-opacity="0.72"/>
+
+      <!-- Editorial Poster Header + Grounded Lower Strip (NO rounded box repeat!) -->
+      <text x="157.5" y="64" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="27" font-weight="700" fill="#24293D" letter-spacing="-0.5">PROCESSOR CPU</text>
+      <text x="157.5" y="81" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="600" fill="#C96444" letter-spacing="1.4">FETCH · DECODE · EXECUTE</text>
+
+      <!-- Warm paper cutout divider below illustration -->
+      <path d="M 18 336 Q 158 314 297 336 L 297 454 L 18 454 Z" fill="#FAF6EE"/>
+      <rect x="34" y="346" width="54" height="4" rx="2" fill="#C96444"/>
+      <text x="34" y="370" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" fill="#24293D">Compute Engine</text>
+      <text x="34" y="388" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" fill="#5B6170">Otak pemrosesan dengan Heat Spreader (IHS),</text>
+      <text x="34" y="402" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" fill="#5B6170">Silicon Die inti Core/Cache, Substrat, &amp; pin emas.</text>
+      <line x1="34" y1="418" x2="281" y2="418" stroke="#24293D" stroke-opacity="0.12" stroke-width="1"/>
+      <text x="34" y="436" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="600" fill="#C96444">FAJ.AR · 4 SUB-MESHES</text>
+      <text x="281" y="436" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="#5B6170">03 / 06</text>
+    </g>
+    <rect x="18" y="18" width="279" height="436" rx="14" fill="none" stroke="#C96444" stroke-width="1.8"/>
+  </g>
+
+  <!-- BREAK-OUT ELEMENTS: Orbital rings & prisms escaping left/right frame -->
+  <g id="Breakout_Elements_Layer">
+    <ellipse cx="158" cy="178" rx="144" ry="44" transform="rotate(-18 158 178)" fill="none" stroke="#C96444" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <ellipse cx="158" cy="178" rx="138" ry="38" transform="rotate(14 158 178)" fill="none" stroke="#2A7B5F" stroke-width="1.3"/>
+    <g id="Breakout_Chip_Left">
+      <polygon points="21.0,127.0 34.0,134.5 21.0,142.0 8.0,134.5" fill="#80CBAF" stroke="none" stroke-width="0.8"/><polygon points="8.0,134.5 21.0,142.0 21.0,157.0 8.0,149.5" fill="#2A7B5F" stroke="none" stroke-width="0.8"/><polygon points="21.0,142.0 34.0,134.5 34.0,149.5 21.0,157.0" fill="#1B523F" stroke="none" stroke-width="0.8"/>
+    </g>
+    <g id="Breakout_Prism_Right">
+      <polygon points="290.0,83.0 301.3,89.5 290.0,96.0 278.7,89.5" fill="#FCE38A" stroke="none" stroke-width="0.8"/><polygon points="278.7,89.5 290.0,96.0 290.0,109.0 278.7,102.5" fill="#E3B23C" stroke="none" stroke-width="0.8"/><polygon points="290.0,96.0 301.3,89.5 301.3,102.5 290.0,109.0" fill="#B8841B" stroke="none" stroke-width="0.8"/>
+    </g>
+    <circle cx="283" cy="248" r="7.5" fill="#C96444"/>
+    <path d="M36.00,86.00 L37.98,92.02 L44.00,94.00 L37.98,95.98 L36.00,102.00 L34.02,95.98 L28.00,94.00 L34.02,92.02 Z" fill="#E3B23C"/>
+    <rect x="12" y="12" width="58" height="22" rx="6" fill="#C96444"/>
+    <text x="41" y="26.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#FAF6EE">03 · CPU</text>
+  </g>
+
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="472" viewBox="0 0 315 472" fill="none">
+  <title>CARD-04 RAM Memory (Editorial Risograph)</title>
+  <defs>
+    <clipPath id="artClip04"><rect x="18" y="18" width="279" height="436" rx="14"/></clipPath>
+    <linearGradient id="rgbBar04" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Card_Outer_Frame">
+    <rect width="315" height="472" rx="18" fill="#E3E8F2"/>
+    <rect x="9" y="9" width="297" height="454" rx="14" fill="none" stroke="#1E3A8A" stroke-width="1.2"/>
+  </g>
+
+  <g id="Artwork_Window">
+    <g clip-path="url(#artClip04)">
+      <rect x="18" y="18" width="279" height="436" fill="#1B2E66"/>
+      <!-- Sweeping Warm Cream Paper Diagonal Lower Half -->
+      <polygon points="18,248 297,154 297,454 18,454" fill="#F4EFE4"/>
+      <polygon points="18,274 297,180 297,198 18,292" fill="#E6B84D" fill-opacity="0.88"/>
+      <g id="Riso_Dot_Matrix"><circle cx="212" cy="38" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="223" cy="38" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="234" cy="38" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="245" cy="38" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="256" cy="38" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="267" cy="38" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="278" cy="38" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="212" cy="49" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="223" cy="49" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="234" cy="49" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="245" cy="49" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="256" cy="49" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="267" cy="49" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="278" cy="49" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="212" cy="60" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="223" cy="60" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="234" cy="60" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="245" cy="60" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="256" cy="60" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="267" cy="60" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="278" cy="60" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="212" cy="71" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="223" cy="71" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="234" cy="71" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="245" cy="71" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="256" cy="71" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="267" cy="71" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="278" cy="71" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="212" cy="82" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="223" cy="82" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="234" cy="82" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="245" cy="82" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="256" cy="82" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="267" cy="82" r="2.2" fill="#F5DE19" fill-opacity="0.55"/><circle cx="278" cy="82" r="2.2" fill="#F5DE19" fill-opacity="0.55"/></g>
+
+      <!-- Twin Detailed DDR5 RAM Sticks -->
+      <g id="RAM_Stick_Back" transform="translate(130 162) rotate(-28)">
+        <rect x="-76" y="-22" width="152" height="42" rx="5" fill="#252B3B" stroke="#141824" stroke-width="1.4"/>
+        <rect x="-74" y="-25" width="148" height="6" rx="2" fill="url(#rgbBar04)"/>
+        <rect x="-66" y="16" width="132" height="7" fill="#D4A438"/>
+      </g>
+      <g id="RAM_Stick_Front" transform="translate(174 188) rotate(-28)">
+        <rect x="-78" y="-24" width="156" height="46" rx="5" fill="#1A202C" stroke="#E3E8F2" stroke-width="1.2"/>
+        <rect x="-76" y="-27" width="152" height="7" rx="2" fill="url(#rgbBar04)"/>
+        <polygon points="-60,-15 0,-15 -14,10 -70,10" fill="#2D3748"/>
+        <polygon points="10,-15 68,-15 56,10 -2,10" fill="#334155"/>
+        <rect x="-58" y="6" width="14" height="10" fill="#0F172A"/>
+        <rect x="-38" y="6" width="14" height="10" fill="#0F172A"/>
+        <rect x="-18" y="6" width="14" height="10" fill="#0F172A"/>
+        <rect x="2" y="6" width="14" height="10" fill="#0F172A"/>
+        <rect x="-66.0" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="-58.6" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="-51.2" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="-43.8" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="-36.4" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="-29.0" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="-21.6" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="-14.2" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="0.6" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="8.0" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="15.4" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="22.8" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="30.2" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="37.6" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="45.0" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="52.4" y="19" width="4.4" height="7" fill="#EAB308"/><rect x="59.8" y="19" width="4.4" height="7" fill="#EAB308"/>
+      </g>
+
+      <!-- Typographic Editorial Block integrated directly on lower Cream Diagonal -->
+      <text x="34" y="346" font-family="'Space Grotesk', sans-serif" font-size="38" font-weight="700" fill="#16213E" letter-spacing="-1">RAM</text>
+      <text x="128" y="335" font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="700" fill="#1E40AF">HIGH-SPEED VOLATILE</text>
+      <text x="128" y="348" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="600" fill="#16213E">Random Access Memory</text>
+
+      <line x1="34" y1="364" x2="281" y2="364" stroke="#16213E" stroke-opacity="0.16" stroke-width="1"/>
+      <text x="34" y="384" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" fill="#475569">Workspace berkecepatan nanodetik bagi sistem operasi</text>
+      <text x="34" y="398" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" fill="#475569">dan aplikasi aktif agar dapat diakses instan oleh CPU.</text>
+
+      <line x1="34" y1="418" x2="281" y2="418" stroke="#16213E" stroke-opacity="0.12" stroke-width="1"/>
+      <text x="34" y="436" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="600" fill="#1E40AF">FAJ.AR // HEATSINK + DRAM + NOTCH</text>
+      <text x="281" y="436" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="#475569">04 / 06</text>
+    </g>
+    <rect x="18" y="18" width="279" height="436" rx="14" fill="none" stroke="#1B2E66" stroke-width="2"/>
+  </g>
+
+  <!-- BREAK-OUT ELEMENTS: Diagonal speed beams, seal & tiny hourglass escaping border -->
+  <g id="Breakout_Elements_Layer">
+    <line x1="250" y1="96" x2="306" y2="62" stroke="#EAB308" stroke-width="3" stroke-linecap="round"/>
+    <line x1="266" y1="110" x2="302" y2="88" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="64" y1="240" x2="9" y2="274" stroke="#1B2E66" stroke-width="3" stroke-linecap="round"/>
+    <!-- Floating Zine Seal crossing top right -->
+    <g transform="translate(278 30)">
+      <circle cx="0" cy="0" r="18" fill="#F4EFE4" stroke="#1B2E66" stroke-width="1.6"/>
+      <text x="0" y="3.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5" font-weight="700" fill="#1B2E66">DDR5</text>
+    </g>
+    <!-- Stylized hourglass icon floating bottom-left edge -->
+    <g transform="translate(26 286) rotate(-14)">
+      <polygon points="-6,-8 6,-8 0,0" fill="#EAB308" stroke="#1B2E66" stroke-width="1.2"/>
+      <polygon points="-6,8 6,8 0,0" fill="#38BDF8" stroke="#1B2E66" stroke-width="1.2"/>
+    </g>
+    <path d="M46.00,46.00 L47.98,52.02 L54.00,54.00 L47.98,55.98 L46.00,62.00 L44.02,55.98 L38.00,54.00 L44.02,52.02 Z" fill="#EAB308"/>
+    <rect x="12" y="12" width="60" height="22" rx="6" fill="#1B2E66"/>
+    <text x="42" y="26.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#F4EFE4">04 · RAM</text>
+  </g>
+
+</svg>

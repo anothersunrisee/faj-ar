@@ -1,0 +1,572 @@
+{
+  "CARD-01": {
+    "glbFile": "CARD-01_full-pc.glb",
+    "glbSizeKB": 305.5,
+    "totalTriangles": 6776,
+    "parts": [
+      {
+        "meshName": "Part_Desk_Mat",
+        "title": "Desk Pad",
+        "description": "Alas meja kerja anti-slip sebagai area penataan seluruh perangkat komputer.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          -0.1
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          -0.1,
+          -0.0
+        ],
+        "triangles": 60
+      },
+      {
+        "meshName": "Part_Keyboard",
+        "title": "Keyboard (Input Teks & Perintah)",
+        "description": "Papan ketik mekanikal untuk memasukkan karakter, angka, dan pintasan perintah sistem.",
+        "explodeVecBlender": [
+          -0.1,
+          -0.24,
+          0.14
+        ],
+        "explodeVecGltfYUp": [
+          -0.1,
+          0.14,
+          0.24
+        ],
+        "triangles": 3780
+      },
+      {
+        "meshName": "Part_Monitor",
+        "title": "Monitor (Output Visual)",
+        "description": "Menampilkan antarmuka grafis, teks, dan hasil rendering visual dari GPU ke pengguna.",
+        "explodeVecBlender": [
+          -0.1,
+          0.12,
+          0.22
+        ],
+        "explodeVecGltfYUp": [
+          -0.1,
+          0.22,
+          -0.12
+        ],
+        "triangles": 432
+      },
+      {
+        "meshName": "Part_Mouse",
+        "title": "Mouse (Input Penunjuk)",
+        "description": "Perangkat penunjuk untuk menggerakkan kursor, memilih objek, dan menavigasi antarmuka 3D.",
+        "explodeVecBlender": [
+          0.16,
+          -0.24,
+          0.14
+        ],
+        "explodeVecGltfYUp": [
+          0.16,
+          0.14,
+          0.24
+        ],
+        "triangles": 140
+      },
+      {
+        "meshName": "Part_PC_Case",
+        "title": "PC Case (System Unit)",
+        "description": "Casing pelindung komponen inti (Motherboard, CPU, GPU, RAM, Storage, PSU) lengkap dengan sirkulasi udara.",
+        "explodeVecBlender": [
+          0.28,
+          0.06,
+          0.18
+        ],
+        "explodeVecGltfYUp": [
+          0.28,
+          0.18,
+          -0.06
+        ],
+        "triangles": 1352
+      },
+      {
+        "meshName": "Part_Speakers",
+        "title": "Speaker Stereo (Output Audio)",
+        "description": "Mengubah sinyal audio digital dari motherboard menjadi gelombang suara yang dapat didengar.",
+        "explodeVecBlender": [
+          -0.24,
+          0.12,
+          0.2
+        ],
+        "explodeVecGltfYUp": [
+          -0.24,
+          0.2,
+          -0.12
+        ],
+        "triangles": 696
+      },
+      {
+        "meshName": "Part_Webcam",
+        "title": "Webcam (Input Optik)",
+        "description": "Kamera digital untuk menangkap citra video dan komunikasi visual real-time.",
+        "explodeVecBlender": [
+          -0.1,
+          0.12,
+          0.44
+        ],
+        "explodeVecGltfYUp": [
+          -0.1,
+          0.44,
+          -0.12
+        ],
+        "triangles": 316
+      }
+    ]
+  },
+  "CARD-02": {
+    "glbFile": "CARD-02_motherboard.glb",
+    "glbSizeKB": 169.0,
+    "totalTriangles": 3460,
+    "parts": [
+      {
+        "meshName": "Part_CMOS_And_IO",
+        "title": "Panel I/O & Baterai CMOS",
+        "description": "Kumpulan port eksternal (USB, LAN, Audio) serta baterai CMOS penyimpan pengaturan BIOS.",
+        "explodeVecBlender": [
+          -0.18,
+          0.08,
+          0.22
+        ],
+        "explodeVecGltfYUp": [
+          -0.18,
+          0.22,
+          -0.08
+        ],
+        "triangles": 396
+      },
+      {
+        "meshName": "Part_CPU_Socket",
+        "title": "Socket CPU (LGA)",
+        "description": "Dudukan pin presisi berpelindung mekanisme pengunci baja untuk memasang prosesor utama.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.22,
+          -0.0
+        ],
+        "triangles": 408
+      },
+      {
+        "meshName": "Part_Motherboard_PCB",
+        "title": "Papan Sirkuit PCB",
+        "description": "Papan fiberglass berlapis jalur tembaga yang menyalurkan daya dan sinyal antar semua komponen.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          -0.06
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          -0.06,
+          -0.0
+        ],
+        "triangles": 1224
+      },
+      {
+        "meshName": "Part_PCIe_Slots",
+        "title": "Slot PCIe x16 & M.2",
+        "description": "Jalur ekspansi berbandwidth tinggi untuk kartu grafis (GPU) dan SSD NVMe.",
+        "explodeVecBlender": [
+          0.0,
+          -0.14,
+          0.22
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.22,
+          0.14
+        ],
+        "triangles": 312
+      },
+      {
+        "meshName": "Part_RAM_Slots",
+        "title": "Slot RAM (4x DIMM)",
+        "description": "Empat kanal memori berkecepatan tinggi tempat modul DDR RAM ditancapkan.",
+        "explodeVecBlender": [
+          0.14,
+          0.04,
+          0.25
+        ],
+        "explodeVecGltfYUp": [
+          0.14,
+          0.25,
+          -0.04
+        ],
+        "triangles": 768
+      },
+      {
+        "meshName": "Part_VRM_Heatsinks",
+        "title": "Heatsink VRM & Chipset",
+        "description": "Blok pendingin aluminium dan pipa tembaga untuk menjaga suhu regulator daya serta chipset.",
+        "explodeVecBlender": [
+          -0.1,
+          0.1,
+          0.3
+        ],
+        "explodeVecGltfYUp": [
+          -0.1,
+          0.3,
+          -0.1
+        ],
+        "triangles": 352
+      }
+    ]
+  },
+  "CARD-03": {
+    "glbFile": "CARD-03_cpu.glb",
+    "glbSizeKB": 212.3,
+    "totalTriangles": 4272,
+    "parts": [
+      {
+        "meshName": "Part_CPU_Substrate",
+        "title": "Substrat PCB CPU",
+        "description": "Papan sirkuit multi-lapis yang menghubungkan inti silikon mikroskopis menuju ribuan kontak emas.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          -0.02
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          -0.02,
+          -0.0
+        ],
+        "triangles": 816
+      },
+      {
+        "meshName": "Part_Gold_Contact_Array",
+        "title": "Pin Kontak Emas (LGA Pads)",
+        "description": "Ratusan titik kontak berlapis emas di sisi bawah untuk menyalurkan daya dan sinyal data ke socket motherboard.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          -0.22
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          -0.22,
+          -0.0
+        ],
+        "triangles": 2688
+      },
+      {
+        "meshName": "Part_IHS_Heat_Spreader",
+        "title": "Integrated Heat Spreader (IHS)",
+        "description": "Pelat logam nikel-tembaga pelindung die silikon yang menyebarkan panas ke cooler/heatsink.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.36,
+          -0.0
+        ],
+        "triangles": 216
+      },
+      {
+        "meshName": "Part_Silicon_Die",
+        "title": "Silicon Die (Core & Cache)",
+        "description": "Keping silikon tempat miliaran transistor bekerja membentuk Core pemroses dan memori Cache L1/L2/L3.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          0.16
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.16,
+          -0.0
+        ],
+        "triangles": 552
+      }
+    ]
+  },
+  "CARD-04": {
+    "glbFile": "CARD-04_ram.glb",
+    "glbSizeKB": 175.6,
+    "totalTriangles": 3696,
+    "parts": [
+      {
+        "meshName": "Part_Gold_Edge_Pins",
+        "title": "Konektor Pin Emas & Notch",
+        "description": "Barisan pin berlapis emas dengan lekukan kunci (notch) asimetris pencegah salah pasang pada slot DIMM.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          -0.15
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          -0.15,
+          -0.0
+        ],
+        "triangles": 816
+      },
+      {
+        "meshName": "Part_Heat_Spreader_Back",
+        "title": "Heatsink Belakang",
+        "description": "Pelindung logam sisi belakang yang menyalurkan panas chip memori ke aliran udara casing.",
+        "explodeVecBlender": [
+          0.0,
+          0.22,
+          0.12
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.12,
+          -0.22
+        ],
+        "triangles": 240
+      },
+      {
+        "meshName": "Part_Heat_Spreader_Front",
+        "title": "Heatsink Depan & Light Bar",
+        "description": "Pelat aluminium anodized penyebar panas dari chip DRAM dilengkapi diffuser pencahayaan.",
+        "explodeVecBlender": [
+          0.0,
+          -0.22,
+          0.12
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.12,
+          0.22
+        ],
+        "triangles": 480
+      },
+      {
+        "meshName": "Part_RAM_PCB_And_Chips",
+        "title": "Chip DRAM & PCB",
+        "description": "Keping IC memori tempat data aplikasi aktif disimpan dan diakses dalam hitungan nanodetik.",
+        "explodeVecBlender": [
+          0.0,
+          0.0,
+          0.04
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.04,
+          -0.0
+        ],
+        "triangles": 2160
+      }
+    ]
+  },
+  "CARD-05": {
+    "glbFile": "CARD-05_gpu.glb",
+    "glbSizeKB": 146.3,
+    "totalTriangles": 4224,
+    "parts": [
+      {
+        "meshName": "Part_Backplate",
+        "title": "Backplate Pelindung",
+        "description": "Pelat logam penguat struktur PCB kartu grafis sekaligus membantu disipasi panas pasif.",
+        "explodeVecBlender": [
+          0.0,
+          0.26,
+          0.04
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.04,
+          -0.26
+        ],
+        "triangles": 180
+      },
+      {
+        "meshName": "Part_Fan_Left",
+        "title": "Kipas Pendingin Kiri",
+        "description": "Kipas pendingin aksial ganda untuk mendorong udara dingin menembus sirip heatsink.",
+        "explodeVecBlender": [
+          0.0,
+          -0.36,
+          0.0
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "triangles": 916
+      },
+      {
+        "meshName": "Part_Fan_Right",
+        "title": "Kipas Pendingin Kanan",
+        "description": "Kipas pendingin aksial ganda untuk mendorong udara dingin menembus sirip heatsink.",
+        "explodeVecBlender": [
+          0.0,
+          -0.36,
+          0.0
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "triangles": 916
+      },
+      {
+        "meshName": "Part_GPU_PCB_And_Core",
+        "title": "PCB, GPU Die & VRAM",
+        "description": "Papan sirkuit utama yang memuat chip GPU berinti ribuan shader, memori VRAM GDDR6, dan konektor PCIe.",
+        "explodeVecBlender": [
+          0.0,
+          0.08,
+          0.0
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.0,
+          -0.08
+        ],
+        "triangles": 804
+      },
+      {
+        "meshName": "Part_GPU_Shroud",
+        "title": "Shroud Pengarah Aliran Udara",
+        "description": "Penutup aerodinamis yang mengarahkan aliran udara dari kipas agar melewati sirip heatsink secara optimal.",
+        "explodeVecBlender": [
+          0.0,
+          -0.22,
+          0.0
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "triangles": 928
+      },
+      {
+        "meshName": "Part_Heatsink_And_Heatpipes",
+        "title": "Heatsink & Heatpipe Tembaga",
+        "description": "Jajaran sirip aluminium dan pipa tembaga penghantar panas cepat dari chip GPU & VRAM.",
+        "explodeVecBlender": [
+          0.0,
+          -0.06,
+          0.0
+        ],
+        "explodeVecGltfYUp": [
+          0.0,
+          0.0,
+          0.06
+        ],
+        "triangles": 480
+      }
+    ]
+  },
+  "CARD-06": {
+    "glbFile": "CARD-06_storage.glb",
+    "glbSizeKB": 96.0,
+    "totalTriangles": 2160,
+    "parts": [
+      {
+        "meshName": "Part_HDD_Actuator_Arm",
+        "title": "Lengan Aktuator (Read/Write Head)",
+        "description": "Lengan mekanis penggerak kepala baca/tulis elektromagnetik melintasi trek piringan HDD.",
+        "explodeVecBlender": [
+          0.1,
+          0.0,
+          0.24
+        ],
+        "explodeVecGltfYUp": [
+          0.1,
+          0.24,
+          -0.0
+        ],
+        "triangles": 216
+      },
+      {
+        "meshName": "Part_HDD_Base_Chassis",
+        "title": "Rangka & Konektor SATA HDD",
+        "description": "Rangka aluminium cor kedap debu dan papan konektor SATA penghubung daya serta transfer data.",
+        "explodeVecBlender": [
+          0.1,
+          0.0,
+          -0.08
+        ],
+        "explodeVecGltfYUp": [
+          0.1,
+          -0.08,
+          -0.0
+        ],
+        "triangles": 336
+      },
+      {
+        "meshName": "Part_HDD_Magnetic_Platter",
+        "title": "Piringan Magnetik (Platter)",
+        "description": "Cakram logam berlapis material magnetik yang berputar ribuan RPM untuk menyimpan bit data permanen.",
+        "explodeVecBlender": [
+          0.1,
+          0.0,
+          0.14
+        ],
+        "explodeVecGltfYUp": [
+          0.1,
+          0.14,
+          -0.0
+        ],
+        "triangles": 300
+      },
+      {
+        "meshName": "Part_HDD_Top_Cover",
+        "title": "Penutup Pelindung HDD (Cutaway)",
+        "description": "Tutup baja pelindung ruang piringan magnetik kedap udara (ditampilkan semi-transparan untuk edukasi).",
+        "explodeVecBlender": [
+          0.1,
+          0.0,
+          0.38
+        ],
+        "explodeVecGltfYUp": [
+          0.1,
+          0.38,
+          -0.0
+        ],
+        "triangles": 504
+      },
+      {
+        "meshName": "Part_NVMe_Heatsink",
+        "title": "Heatsink SSD NVMe",
+        "description": "Pelat pendingin beralur untuk meredam panas controller NVMe saat transfer data berkecepatan gigabyte per detik.",
+        "explodeVecBlender": [
+          -0.14,
+          0.0,
+          0.32
+        ],
+        "explodeVecGltfYUp": [
+          -0.14,
+          0.32,
+          -0.0
+        ],
+        "triangles": 420
+      },
+      {
+        "meshName": "Part_NVMe_SSD_PCB",
+        "title": "NVMe SSD (PCB, Controller & NAND)",
+        "description": "Penyimpanan solid-state elektronik ultra-cepat tanpa komponen mekanis, memakai chip memori flash NAND.",
+        "explodeVecBlender": [
+          -0.14,
+          0.0,
+          0.12
+        ],
+        "explodeVecGltfYUp": [
+          -0.14,
+          0.12,
+          -0.0
+        ],
+        "triangles": 384
+      }
+    ]
+  }
+}

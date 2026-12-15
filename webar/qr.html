@@ -160,6 +160,31 @@
       flex-wrap: wrap;
     }
 
+    .preset-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .preset-pill {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-pill.active {
+      background: var(--accent);
+      color: var(--paper);
+      border-color: var(--accent);
+    }
+
     button {
       border: 1px solid var(--border-strong);
       border-radius: 10px;
@@ -250,7 +275,7 @@
         </a>
         <h1>QR Code Siap Cetak</h1>
       </div>
-      <p class="lead">Satu QR tunggal di sisi belakang kartu untuk membuka WebAR <strong>faj.ar</strong> di browser HP tanpa instal aplikasi.</p>
+      <p class="lead">Pilih preset kartu (01–06) agar QR di sisi belakang langsung membuka mode <strong>Scan AR</strong> untuk kartu spesifik di browser HP.</p>
     </div>
 
     <div class="nav-links">
@@ -261,22 +286,33 @@
 
   <div class="layout">
     <section class="panel" aria-label="Konfigurasi Tautan QR">
+      <label>Preset Tautan Pendek (/pcfullsetup s.d. /storage)</label>
+      <div class="preset-pills" id="preset-pills">
+        <button type="button" class="preset-pill active" data-slug="pcfullsetup" data-card="01">01 · /pcfullsetup</button>
+        <button type="button" class="preset-pill" data-slug="motherboard" data-card="02">02 · /motherboard</button>
+        <button type="button" class="preset-pill" data-slug="cpu" data-card="03">03 · /cpu</button>
+        <button type="button" class="preset-pill" data-slug="ram" data-card="04">04 · /ram</button>
+        <button type="button" class="preset-pill" data-slug="gpu" data-card="05">05 · /gpu</button>
+        <button type="button" class="preset-pill" data-slug="storage" data-card="06">06 · /storage</button>
+        <button type="button" class="preset-pill" data-slug="ar" data-card="">AR Umum (/ar)</button>
+      </div>
       <label for="url-input">URL Tujuan WebAR (HTTPS untuk Kamera HP)</label>
-      <input id="url-input" type="url" placeholder="https://faj-ar.vercel.app/" />
+      <input id="url-input" type="url" placeholder="https://faj-ar.vercel.app/pcfullsetup" />
       <div class="btn-row">
         <button id="btn-generate" class="primary" type="button">Perbarui QR</button>
         <button id="btn-download" class="secondary" type="button">Download QR PNG (600×600)</button>
       </div>
       <ul class="tips">
-        <li>Setelah folder <code>webar/</code> di-deploy ke <strong>Vercel / GitHub Pages / Netlify</strong>, masukkan URL HTTPS-nya di atas.</li>
-        <li>Klik <strong>Download QR PNG</strong> lalu tempelkan ke area perangko pada sisi belakang kartu di Figma sebelum cetak.</li>
-        <li>Satu kode QR ini berlaku untuk memindai <strong>ke-6 kartu</strong> (Full PC, Motherboard, CPU, RAM, GPU, SSD &amp; HDD).</li>
+        <li>Setelah folder <code>webar/</code> di-deploy ke <strong>Vercel</strong>, setiap tautan pendek seperti <code>/pcfullsetup</code>, <code>/cpu</code>, dll. bisa diketik langsung atau discan via QR.</li>
+        <li>Saat dibuka, aplikasi melewati layar panduan dan langsung mengaktifkan mode kamera AR (dengan fallback <strong>Preview 3D</strong> sesuai kartu).</li>
+        <li>Tambah <code>?mode=preview</code> di akhir URL (mis. <code>/cpu?mode=preview</code>) jika ingin langsung membuka model 3D tanpa kamera.</li>
+        <li><strong>Catatan Eduroam:</strong> WebAR di-deploy di <strong>Vercel</strong>. Wi-Fi kampus <em>eduroam</em> memblokir IP Vercel, jadi gunakan data seluler / hotspot saat memindai QR.</li>
       </ul>
     </section>
 
     <aside class="stamp-preview" aria-label="Pratinjau Stempel QR">
       <canvas id="qr-canvas" width="600" height="600"></canvas>
-      <div class="stamp-cap">FAJ.AR • SCAN SEKALI • TANPA APLIKASI</div>
+      <div class="stamp-cap" id="stamp-cap">FAJ.AR • /PCFULLSETUP • LANGSUNG AR</div>
     </aside>
   </div>
 
@@ -284,13 +320,20 @@
     const input = document.getElementById('url-input');
     const canvas = document.getElementById('qr-canvas');
     const ctx = canvas.getContext('2d');
+    const stampCap = document.getElementById('stamp-cap');
+    const presetButtons = [...document.querySelectorAll('.preset-pill')];
 
-    const defaultUrl = window.location.href.replace(/qr\.html.*$/, '');
-    input.value = defaultUrl;
+    const baseUrl = window.location.href.replace(/qr\.html.*$/, '').replace(/\?.*$/, '');
+    let activeCardCode = '01';
+    let activeSlug = 'pcfullsetup';
+    function buildTargetUrl(slug) {
+      return `${baseUrl}${slug || 'ar'}`;
+    }
+    input.value = buildTargetUrl(activeSlug);
 
     function drawQR(text) {
       const qr = window.qrcode(0, 'M');
-      qr.addData(text || defaultUrl);
+      qr.addData(text || buildTargetUrl(activeSlug));
       qr.make();
 
       const count = qr.getModuleCount();
@@ -316,16 +359,29 @@
       }
     }
 
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCardCode = btn.dataset.card || '';
+        activeSlug = btn.dataset.slug || 'ar';
+        presetButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        input.value = buildTargetUrl(activeSlug);
+        stampCap.textContent = activeCardCode
+          ? `FAJ.AR • /${activeSlug.toUpperCase()} • LANGSUNG AR`
+          : 'FAJ.AR • /AR • SCAN UMUM';
+        drawQR(input.value.trim());
+      });
+    });
+
     document.getElementById('btn-generate').addEventListener('click', () => drawQR(input.value.trim()));
     input.addEventListener('input', () => drawQR(input.value.trim()));
     document.getElementById('btn-download').addEventListener('click', () => {
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = 'faj-ar-qr.png';
+      a.download = activeSlug ? `faj-ar-qr-${activeSlug}.png` : 'faj-ar-qr.png';
       a.click();
     });
 
-    drawQR(defaultUrl);
+    drawQR(input.value);
   </script>
 </body>
 </html>

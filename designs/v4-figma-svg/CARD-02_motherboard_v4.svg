@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="472" viewBox="0 0 315 472" fill="none">
+  <title>CARD-02 Motherboard (Editorial Botanical Field-Guide)</title>
+  <defs>
+    <clipPath id="artClip02"><rect x="18" y="18" width="279" height="236" rx="12"/></clipPath>
+    <linearGradient id="bg02" x1="18" y1="18" x2="297" y2="254" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#142E24"/>
+      <stop offset="100%" stop-color="#1E4638"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Card_Outer_Frame">
+    <rect width="315" height="472" rx="18" fill="#E6EDE4"/>
+    <rect x="8" y="8" width="299" height="456" rx="14" fill="none" stroke="#1E4638" stroke-width="1.2"/>
+    <!-- Clean Cream Specimen Lower Field (Editorial split, not a nested box!) -->
+    <rect x="18" y="254" width="279" height="200" rx="12" fill="#FAFBF8" stroke="#142E24" stroke-width="1.4"/>
+  </g>
+
+  <g id="Artwork_Window">
+    <g clip-path="url(#artClip02)">
+      <rect x="18" y="18" width="279" height="236" fill="url(#bg02)"/>
+      <g id="Circuit_Backdrop"><polyline points="18,54 68,54 86,70 297,70" stroke="#D4AC4B" stroke-opacity="0.16" stroke-width="1" fill="none"/><polyline points="18,104 68,104 86,120 297,120" stroke="#D4AC4B" stroke-opacity="0.16" stroke-width="1" fill="none"/><polyline points="18,174 68,174 86,190 297,190" stroke="#D4AC4B" stroke-opacity="0.16" stroke-width="1" fill="none"/><polyline points="18,218 68,218 86,234 297,234" stroke="#D4AC4B" stroke-opacity="0.16" stroke-width="1" fill="none"/></g>
+
+      <!-- Detailed ATX Motherboard -->
+      <g id="Motherboard_Body" transform="translate(158 136) rotate(-5) scale(0.84)">
+        <rect x="-86" y="-102" width="172" height="204" rx="8" fill="#1F5943" stroke="#D4AC4B" stroke-width="2"/>
+        <!-- Rear I/O Ports -->
+        <rect x="-78" y="-92" width="22" height="64" rx="3" fill="#CBD5E1"/>
+        <rect x="-75" y="-86" width="16" height="11" rx="1" fill="#0F172A"/>
+        <rect x="-75" y="-68" width="16" height="14" rx="1" fill="#3B82F6"/>
+        <rect x="-75" y="-46" width="16" height="12" rx="1" fill="#EC4899"/>
+        <!-- VRM Heatsinks -->
+        <rect x="-46" y="-92" width="68" height="14" rx="2" fill="#2A333D" stroke="#D4AC4B" stroke-width="1"/>
+        <rect x="-54" y="-66" width="14" height="48" rx="2" fill="#2A333D" stroke="#D4AC4B" stroke-width="1"/>
+        <!-- CPU LGA Socket + Pin Grid -->
+        <rect x="-24" y="-58" width="54" height="54" rx="4" fill="#E5E7EB" stroke="#142C24" stroke-width="1.5"/>
+        <rect x="-15" y="-49" width="36" height="36" rx="2" fill="#142C24"/>
+        <circle cx="-10.0" cy="-41.0" r="1.4" fill="#D4AC4B"/><circle cx="-3.5" cy="-41.0" r="1.4" fill="#D4AC4B"/><circle cx="3.0" cy="-41.0" r="1.4" fill="#D4AC4B"/><circle cx="9.5" cy="-41.0" r="1.4" fill="#D4AC4B"/><circle cx="-10.0" cy="-34.5" r="1.4" fill="#D4AC4B"/><circle cx="-3.5" cy="-34.5" r="1.4" fill="#D4AC4B"/><circle cx="3.0" cy="-34.5" r="1.4" fill="#D4AC4B"/><circle cx="9.5" cy="-34.5" r="1.4" fill="#D4AC4B"/><circle cx="-10.0" cy="-28.0" r="1.4" fill="#D4AC4B"/><circle cx="-3.5" cy="-28.0" r="1.4" fill="#D4AC4B"/><circle cx="3.0" cy="-28.0" r="1.4" fill="#D4AC4B"/><circle cx="9.5" cy="-28.0" r="1.4" fill="#D4AC4B"/><circle cx="-10.0" cy="-21.5" r="1.4" fill="#D4AC4B"/><circle cx="-3.5" cy="-21.5" r="1.4" fill="#D4AC4B"/><circle cx="3.0" cy="-21.5" r="1.4" fill="#D4AC4B"/><circle cx="9.5" cy="-21.5" r="1.4" fill="#D4AC4B"/>
+        <!-- 4x RAM DIMM Vertical Slots + Latches -->
+        <rect x="44" y="-76" width="6" height="82" rx="1.5" fill="#E6EDE4"/>
+        <rect x="54" y="-76" width="6" height="82" rx="1.5" fill="#D4AC4B"/>
+        <rect x="64" y="-76" width="6" height="82" rx="1.5" fill="#E6EDE4"/>
+        <rect x="74" y="-76" width="6" height="82" rx="1.5" fill="#D4AC4B"/>
+        <!-- PCIe x16 Slots & CMOS Coin -->
+        <rect x="-64" y="24" width="108" height="9" rx="2" fill="#D4AC4B"/>
+        <rect x="-64" y="44" width="96" height="8" rx="2" fill="#8FB9A8"/>
+        <rect x="-64" y="64" width="108" height="9" rx="2" fill="#D4AC4B"/>
+        <circle cx="-40" cy="4" r="11" fill="#F1F5F9" stroke="#142C24" stroke-width="1.4"/>
+        <rect x="34" y="34" width="40" height="44" rx="4" fill="#23302C" stroke="#D4AC4B" stroke-width="1.3"/>
+        <circle cx="-68" cy="84" r="4" fill="#D4AC4B"/>
+        <circle cx="-54" cy="84" r="4" fill="#D4AC4B"/>
+      </g>
+    </g>
+    <rect x="18" y="18" width="279" height="236" rx="12" fill="none" stroke="#D4AC4B" stroke-width="2"/>
+  </g>
+
+  <!-- Editorial Spec Table Directly on Card Surface (v2 heritage + v4 precision) -->
+  <g id="Editorial_Typography">
+    <rect x="32" y="268" width="92" height="16" rx="4" fill="#D8E5D8"/>
+    <text x="78" y="279" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8" font-weight="700" fill="#142E24">CORE · BACKBONE</text>
+    <text x="32" y="308" font-family="'Newsreader', 'Georgia', serif" font-size="25" font-weight="700" fill="#142E24">Motherboard</text>
+    <text x="32" y="324" font-family="'Newsreader', 'Georgia', serif" font-style="italic" font-size="10.5" fill="#4B5563">the central circuit backbone of a PC.</text>
+
+    <line x1="32" y1="336" x2="283" y2="336" stroke="#142E24" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="32" y="352" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" font-weight="700" fill="#142E24">CPU Socket (LGA)</text>
+    <text x="283" y="352" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#525866">processor mount</text>
+    <line x1="32" y1="360" x2="283" y2="360" stroke="#142E24" stroke-opacity="0.08" stroke-width="1"/>
+
+    <text x="32" y="375" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" font-weight="700" fill="#142E24">4× DIMM Slots</text>
+    <text x="283" y="375" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#525866">memory channels</text>
+    <line x1="32" y1="383" x2="283" y2="383" stroke="#142E24" stroke-opacity="0.08" stroke-width="1"/>
+
+    <text x="32" y="398" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" font-weight="700" fill="#142E24">PCIe x16 &amp; NVMe</text>
+    <text x="283" y="398" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#525866">high-speed expansion</text>
+    <line x1="32" y1="406" x2="283" y2="406" stroke="#142E24" stroke-opacity="0.08" stroke-width="1"/>
+
+    <text x="32" y="421" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" font-weight="700" fill="#142E24">CMOS &amp; VRM Heatsink</text>
+    <text x="283" y="421" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#525866">BIOS &amp; power cooling</text>
+
+    <text x="32" y="443" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="#1C4B3B">FAJ.AR · 6 INTERACTIVE MESHES</text>
+    <text x="283" y="443" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="7.5" fill="#64748B">02 / 06</text>
+  </g>
+
+  <!-- BREAK-OUT ELEMENTS: Etched copper lines & floating IC breaking border -->
+  <g id="Breakout_Elements_Layer">
+    <path d="M 244 86 L 298 86 L 307 74" stroke="#D4AC4B" stroke-width="2.2" fill="none"/>
+    <circle cx="307" cy="74" r="4" fill="#1F5943" stroke="#D4AC4B" stroke-width="1.5"/>
+    <path d="M 70 204 L 14 204 L 8 216" stroke="#D4AC4B" stroke-width="2.2" fill="none"/>
+    <circle cx="8" cy="216" r="4" fill="#1F5943" stroke="#D4AC4B" stroke-width="1.5"/>
+    <g transform="translate(254 15) rotate(14)">
+      <rect x="-11" y="-11" width="22" height="22" rx="4" fill="#1F5943" stroke="#D4AC4B" stroke-width="1.5"/>
+      <rect x="-5" y="-5" width="10" height="10" rx="2" fill="#D4AC4B"/>
+    </g>
+    <path d="M42.00,38.00 L43.92,44.08 L50.00,46.00 L43.92,47.92 L42.00,54.00 L40.08,47.92 L34.00,46.00 L40.08,44.08 Z" fill="#D4AC4B" stroke="#142E24" stroke-width="1"/>
+    <rect x="12" y="12" width="58" height="22" rx="6" fill="#142E24" stroke="#D4AC4B" stroke-width="1.2"/>
+    <text x="41" y="26.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#E6EDE4">02 · PCB</text>
+  </g>
+
+</svg>

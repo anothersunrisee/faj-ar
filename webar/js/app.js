@@ -79,6 +79,7 @@ let isArPinned = false;
 let arPreferUserCam = false;
 let availableVideoDevices = [];
 let selectedVideoDeviceIdx = -1;
+let requestedInitialCard = false;
 let arUserScale = 1.0;
 let arTiltDeg = 0;
 let arLift = 0;
@@ -153,6 +154,11 @@ function prepareCardRig(gltfScene, cardDef) {
         child.material = child.material.clone();
       }
       const mats = Array.isArray(child.material) ? child.material : [child.material];
+      mats.forEach((m) => {
+        if (m && m.transparent && m.opacity < 0.6) {
+          m.depthWrite = false;
+        }
+      });
       child.userData.partKey = partKey;
       child.userData.origEmissive = mats.map((m) => ({
         color: m.emissive ? m.emissive.clone() : new THREE.Color(0x000000),
@@ -229,15 +235,17 @@ function syncCardHeader(cardDef) {
 
 function renderPartChips(cardDef) {
   partChipsEl.innerHTML = '';
+  let idx = 1;
   for (const [partKey, meta] of Object.entries(cardDef.parts)) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'part-chip' + (selectedPartKey === partKey ? ' active' : '');
-    chip.textContent = meta.title.split('(')[0].trim();
+    chip.textContent = `${idx}. ${meta.title.split('(')[0].trim()}`;
     chip.addEventListener('click', () => {
       selectPart(selectedPartKey === partKey ? null : partKey);
     });
     partChipsEl.appendChild(chip);
+    idx += 1;
   }
 }
 
@@ -255,7 +263,8 @@ function selectPart(partKey) {
   if (partKey && cardDef.parts[partKey]) {
     setAdjustDrawerOpen(false);
     const info = cardDef.parts[partKey];
-    tooltipTitleEl.textContent = info.title;
+    const partNum = keys.indexOf(partKey) + 1;
+    tooltipTitleEl.textContent = `${partNum}. ${info.title}`;
     tooltipDescEl.textContent = info.description;
     tooltipMetaEl.textContent = `${cardDef.code} · ${cardDef.title} · ${cardDef.category}`;
     tooltipCardEl.classList.add('visible');
@@ -288,7 +297,7 @@ const pmrem = new THREE.PMREMGenerator(previewRenderer);
 previewScene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 const previewCam = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.05, 50);
-previewCam.position.set(1.35, 0.92, 1.55);
+previewCam.position.set(-0.98, 1.02, 1.72);
 
 function updatePreviewFraming() {
   const w = window.innerWidth;
@@ -347,7 +356,7 @@ previewScene.add(previewKey, previewFill, new THREE.HemisphereLight(0xfcfcfd, 0x
 const previewContainer = new THREE.Group();
 previewScene.add(previewContainer);
 
-async function loadPreviewCard(idx) {
+function syncActiveCardUI(idx) {
   activeCardIndex = idx;
   const cardDef = CARDS[idx];
   syncCardHeader(cardDef);
@@ -357,6 +366,11 @@ async function loadPreviewCard(idx) {
   [...cardTabsEl.children].forEach((tab, i) => {
     tab.classList.toggle('active', i === idx);
   });
+  return cardDef;
+}
+
+async function loadPreviewCard(idx) {
+  const cardDef = syncActiveCardUI(idx);
 
   for (const r of previewRigs.values()) {
     r.root.visible = false;
@@ -852,8 +866,8 @@ async function buildAndStartMindAR() {
         maxTrack: 1,
         filterMinCF: 0.0005,
         filterBeta: 150,
-        warmupTolerance: 3,
-        missTolerance: 8,
+        warmupTolerance: 2,
+        missTolerance: 10,
         uiLoading: 'no',
         uiScanning: 'no',
         uiError: 'no',
@@ -984,7 +998,14 @@ async function buildAndStartMindAR() {
     body.classList.add('is-scanning');
   }
   hideCameraFallback();
-  hideBanner();
+  if (requestedInitialCard && !arCurrentlyTracked) {
+    const targetCard = CARDS[activeCardIndex];
+    showBanner(`Kamera AR aktif (${targetCard.code} · ${targetCard.shortName}) — arahkan ke sisi depan kartu.`, {
+      autoHideMs: 4000
+    });
+  } else {
+    hideBanner();
+  }
 
   const arClock = new THREE.Clock();
   mindarThree.renderer.setAnimationLoop(() => {
@@ -1303,21 +1324,76 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Boot directly into Card 01 Preview 3D (+ first-visit guide unless ?mode=preview)
+const CARD_ROUTE_SLUGS = {
+  pcfullsetup: 0,
+  fullpc: 0,
+  '01': 0,
+  motherboard: 1,
+  mobo: 1,
+  '02': 1,
+  cpu: 2,
+  processor: 2,
+  '03': 2,
+  ram: 3,
+  memory: 3,
+  '04': 3,
+  gpu: 4,
+  vga: 4,
+  '05': 4,
+  storage: 5,
+  ssdhdd: 5,
+  '06': 5
+};
+
+function resolveCardIndexFromParam(param) {
+  if (!param) return null;
+  const clean = param.trim().toUpperCase();
+  const slugKey = clean.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (slugKey in CARD_ROUTE_SLUGS) return CARD_ROUTE_SLUGS[slugKey];
+  const code = clean.replace(/^CARD-?/, '').padStart(2, '0');
+  const byCode = CARDS.findIndex((c) => c.code === code || c.id.toUpperCase() === clean);
+  if (byCode >= 0) return byCode;
+  const num = Number(clean);
+  if (Number.isInteger(num) && num >= 1 && num <= CARDS.length) return num - 1;
+  return null;
+}
+
+// Boot from clean vanity slug (/pcfullsetup, /motherboard, /cpu, /ram, /gpu, /storage, /ar) or query (?mode=ar&card=01..06)
+const routeSegment = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').pop().toLowerCase();
+const routeHasCardSlug = routeSegment in CARD_ROUTE_SLUGS;
+const routeIsDirectAR = routeHasCardSlug || routeSegment === 'ar';
+
+const urlParams = new URLSearchParams(window.location.search);
+const urlModeParam = (urlParams.get('mode') || '').trim().toLowerCase();
+const urlCardParam = (urlParams.get('card') || '').trim();
+
+const initialCardIndex =
+  resolveCardIndexFromParam(urlCardParam) ??
+  (routeHasCardSlug ? CARD_ROUTE_SLUGS[routeSegment] : 0);
+requestedInitialCard = urlCardParam.length > 0 || routeHasCardSlug;
+
+const effectiveMode = urlModeParam || (routeIsDirectAR ? 'ar' : '');
+
 syncExplodeButtons();
 syncPinButtonState();
 syncAdjustUI();
-loadPreviewCard(0);
 
-const urlMode = new URLSearchParams(window.location.search).get('mode');
 let alreadyOnboarded = false;
 try {
   alreadyOnboarded = sessionStorage.getItem('fajar_onboarded') === '1';
 } catch {
   alreadyOnboarded = false;
 }
-if (urlMode === 'preview') {
+
+if (effectiveMode === 'ar') {
+  syncActiveCardUI(initialCardIndex);
   setGuideOpen(false);
-} else if (!alreadyOnboarded) {
-  setGuideOpen(true);
+  switchMode('ar');
+} else {
+  loadPreviewCard(initialCardIndex);
+  if (effectiveMode === 'preview') {
+    setGuideOpen(false);
+  } else if (!alreadyOnboarded) {
+    setGuideOpen(true);
+  }
 }

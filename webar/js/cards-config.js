@@ -158,25 +158,25 @@ export const CARDS = [
     arRotX: Math.PI / 2,
     summary: "Memori kerja sementara berkecepatan nanodetik bagi sistem operasi dan aplikasi aktif.",
     parts: {
-      Part_Heat_Spreader_Front: {
-        title: "Heatsink Depan & Light Bar",
-        description: "Pelat aluminium anodized penyebar panas dari chip DRAM dilengkapi diffuser pencahayaan.",
-        explode: [0.0, 0.12, 0.22]
+      Part_RAM_PCB: {
+        title: "PCB Hijau & Jalur Tembaga",
+        description: "Papan sirkuit fiberglass JEDEC multi-lapis bermuatan jalur diferensial presisi & lubang retensi.",
+        explode: [0.0, 0.0, 0.0]
       },
-      Part_Heat_Spreader_Back: {
-        title: "Heatsink Belakang",
-        description: "Pelindung logam sisi belakang yang menyalurkan panas chip memori ke aliran udara casing.",
-        explode: [0.0, 0.12, -0.22]
+      Part_DRAM_IC_Chips: {
+        title: "Chip DRAM IC (FBGA)",
+        description: "16 keping IC memori semikonduktor penyimpan data sistem operasi & aplikasi secara sementara.",
+        explode: [0.0, 0.14, 0.16]
       },
-      Part_RAM_PCB_And_Chips: {
-        title: "Chip DRAM & PCB",
-        description: "Keping IC memori tempat data aplikasi aktif disimpan dan diakses dalam hitungan nanodetik.",
-        explode: [0.0, 0.04, 0.0]
+      Part_PMIC_And_SMD: {
+        title: "PMIC, Induktor & SMD",
+        description: "IC regulator daya (PMIC), SPD EEPROM, kristal osilator, serta deretan kapasitor keramik SMD.",
+        explode: [0.0, 0.04, 0.24]
       },
       Part_Gold_Edge_Pins: {
         title: "Konektor Pin Emas & Notch",
         description: "Barisan pin berlapis emas dengan lekukan kunci (notch) asimetris pencegah salah pasang pada slot DIMM.",
-        explode: [0.0, -0.15, 0.0]
+        explode: [0.0, -0.14, 0.0]
       }
     }
   },
@@ -223,7 +223,7 @@ export const CARDS = [
       Part_GPU_PCB_And_Core: {
         title: "PCB, GPU Die & VRAM",
         description: "Papan sirkuit utama yang memuat chip GPU berinti ribuan shader, memori VRAM GDDR6, dan konektor PCIe.",
-        explode: [0.0, 0.0, -0.08]
+        explode: [0.0, 0.0, -0.11]
       },
       Part_Backplate: {
         title: "Backplate Pelindung",
