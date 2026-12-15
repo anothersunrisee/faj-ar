@@ -629,30 +629,33 @@ function getPreferredCameraIds() {
   let userDeviceId = null;
   let environmentDeviceId = null;
   const realCams = availableVideoDevices.filter(
-    (d) => !/(obs|virtual|snap|broadcast|ndi)/i.test(d.label || '')
+    (d) => d.deviceId && !/(obs|virtual|snap|broadcast|ndi)/i.test(d.label || '')
   );
-  const pool = realCams.length > 0 ? realCams : availableVideoDevices;
+  const pool = realCams.length > 0 ? realCams : availableVideoDevices.filter((d) => Boolean(d.deviceId));
 
   for (const dev of pool) {
     const label = (dev.label || '').toLowerCase();
-    if (!environmentDeviceId && /(back|rear|environment)/.test(label)) {
+    if (!label) continue;
+    if (!environmentDeviceId && /(back|rear|environment)/.test(label) && !/(wide|macro|depth|tele)/.test(label)) {
       environmentDeviceId = dev.deviceId;
     } else if (!userDeviceId && /(front|user|facetime|integrated|webcam|hd camera|usb)/.test(label)) {
       userDeviceId = dev.deviceId;
     }
   }
 
-  // On laptops with no rear cam, fall back to a real physical cam before any virtual cam
-  if (!environmentDeviceId && realCams.length > 0) {
-    environmentDeviceId = realCams[0].deviceId;
+  // Only default to pool[0] when an explicit non-empty device label confirms single physical desktop cam
+  if (!environmentDeviceId && pool.some((d) => (d.label || '').trim().length > 0) && pool.length === 1) {
+    environmentDeviceId = pool[0].deviceId;
   }
 
   if (availableVideoDevices.length > 0 && selectedVideoDeviceIdx >= 0) {
     const chosenId = availableVideoDevices[selectedVideoDeviceIdx]?.deviceId;
-    if (arPreferUserCam) {
-      userDeviceId = chosenId || userDeviceId;
-    } else {
-      environmentDeviceId = chosenId || environmentDeviceId;
+    if (chosenId) {
+      if (arPreferUserCam) {
+        userDeviceId = chosenId;
+      } else {
+        environmentDeviceId = chosenId;
+      }
     }
   }
   return { userDeviceId, environmentDeviceId };
@@ -1038,7 +1041,17 @@ async function buildAndStartMindAR() {
     );
   }
 
-  await mindarThree.start();
+  try {
+    await mindarThree.start();
+  } catch (camErr) {
+    if (mindarThree.userDeviceId || mindarThree.environmentDeviceId) {
+      mindarThree.userDeviceId = undefined;
+      mindarThree.environmentDeviceId = undefined;
+      await mindarThree.start();
+    } else {
+      throw camErr;
+    }
+  }
 
   // Ensure autoplay/inline attributes work smoothly on iOS Safari & mobile Chrome
   const vid = mindarThree.video || arContainer.querySelector('video');
