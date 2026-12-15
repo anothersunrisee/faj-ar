@@ -290,12 +290,13 @@ body.mode-ar .preview-only {
 .onboarding-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 60;
   background: rgba(18, 21, 28, 0.48);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  overflow-y: auto;
 }
 
 .onboarding-backdrop[hidden] {
@@ -304,6 +305,8 @@ body.mode-ar .preview-only {
 
 .onboarding-sheet {
   width: min(94vw, 430px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   background: var(--paper);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -572,8 +575,10 @@ body.has-interacted .stage-hint {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 28;
+  z-index: 50;
   width: min(90vw, 400px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   background: var(--paper);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);

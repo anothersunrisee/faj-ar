@@ -1069,10 +1069,10 @@ async function startARMode() {
     showBanner('Menyiapkan kamera & memuat 6 model 3D AR...');
     await buildAndStartMindAR();
   } catch (err) {
-    console.error('AR start error:', err);
     destroyMindARInstance();
     hideBanner();
     const realErr = await resolveRealCameraError(err);
+    console.warn(`AR standby (${realErr?.name || realErr?.message || 'CameraUnavailable'}) — showing fallback panel.`);
     const { title, desc } = formatCameraError(realErr);
     showCameraFallback(title, desc, true);
   } finally {
@@ -1107,10 +1107,10 @@ async function switchARCamera() {
     await new Promise((r) => setTimeout(r, 150));
     await buildAndStartMindAR();
   } catch (err) {
-    console.error('Switch camera error:', err);
     destroyMindARInstance();
     hideBanner();
     const realErr = await resolveRealCameraError(err);
+    console.warn(`Switch camera standby (${realErr?.name || realErr?.message || 'CameraUnavailable'}) — reverting camera.`);
     // Revert selection to previous working camera so "Coba Kamera Lagi" recovers smoothly
     selectedVideoDeviceIdx = prevVideoIdx;
     arPreferUserCam = prevPreferUser;
